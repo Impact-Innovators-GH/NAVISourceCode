@@ -542,7 +542,7 @@ Or use the carry test (Section 5) which does this automatically.
       navi_comm/                         ← protocol library
         protocol.py
         serial_manager.py
-        message_builder.py
+        message_router.py
         constants.py
         sensors/imu.py
   src/
