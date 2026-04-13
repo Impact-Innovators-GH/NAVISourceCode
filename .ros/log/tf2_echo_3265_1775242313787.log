@@ -1,0 +1,2 @@
+[INFO] [1775242313.819075370] [tf2_echo]: Waiting for transform odom ->  base_link: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1775242465.167171367] [rclcpp]: signal_handler(SIGINT/SIGTERM)

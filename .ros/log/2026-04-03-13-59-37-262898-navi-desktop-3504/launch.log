@@ -1,0 +1,6 @@
+1775242777.2643800 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-03-13-59-37-262898-navi-desktop-3504
+1775242777.2645812 [INFO] [launch]: Default logging verbosity is set to INFO
+1775242777.6063135 [INFO] [async_slam_toolbox_node-1]: process started with pid [3520]
+1775242777.9260345 [INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+1775243737.7324891 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775243738.4051046 [INFO] [async_slam_toolbox_node-1]: process has finished cleanly [pid 3520]

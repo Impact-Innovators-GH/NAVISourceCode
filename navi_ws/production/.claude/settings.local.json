@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:docs.arduino.cc)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:shawnhymel.com)",
+      "WebFetch(domain:docs.zephyrproject.org)",
+      "Bash(arduino-cli core:*)",
+      "Bash(arduino-cli board:*)",
+      "Read(//home/navi/ros2_ws/src/**)",
+      "Read(//home/navi/ros2_ws/install/**)"
+    ]
+  }
+}

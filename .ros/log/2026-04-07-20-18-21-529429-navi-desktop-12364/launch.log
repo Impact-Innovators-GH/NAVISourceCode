@@ -1,0 +1,41 @@
+1775611101.5308795 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-07-20-18-21-529429-navi-desktop-12364
+1775611101.5310881 [INFO] [launch]: Default logging verbosity is set to INFO
+1775611102.8471258 [INFO] [robot_state_publisher-1]: process started with pid [12394]
+1775611102.8474252 [INFO] [rplidar_node-2]: process started with pid [12395]
+1775611102.8476222 [INFO] [rf2o_laser_odometry_node-3]: process started with pid [12396]
+1775611102.8477659 [INFO] [serial_bridge-4]: process started with pid [12397]
+1775611102.8478987 [INFO] [ekf_node-5]: process started with pid [12398]
+1775611102.8480415 [INFO] [component_container_isolated-6]: process started with pid [12399]
+1775611102.8481703 [INFO] [startup_localizer-7]: process started with pid [12400]
+1775611103.4797552 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+1775611103.5447800 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+1775611103.6254172 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+1775611103.6892855 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+1775611103.7489507 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+1775611104.0500405 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+1775611104.1583521 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+1775611104.2382922 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+1775611104.3932407 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+1775611104.4527469 [ERROR] [serial_bridge-4]: process has died [pid 12397, exit code 1, cmd '/home/navi/ros2_ws/install/navi_imu_bridge/lib/navi_imu_bridge/serial_bridge --ros-args -r __node:=serial_bridge --params-file /tmp/launch_params_917pqaqw'].
+1775611104.5156503 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+1775611104.5987248 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+1775611104.7133179 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+1775611104.7953987 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+1775611104.8673866 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+1775611105.8492088 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775611106.0553961 [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 12394]
+1775611106.1038952 [INFO] [rf2o_laser_odometry_node-3]: process has finished cleanly [pid 12396]
+1775611106.3111258 [ERROR] [startup_localizer-7]: process has died [pid 12400, exit code 1, cmd '/home/navi/ros2_ws/install/navi_robot/lib/navi_robot/startup_localizer --ros-args -r __node:=startup_localizer'].
+1775611110.9755254 [ERROR] [component_container_isolated-6]: process[component_container_isolated-6] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1775611110.9769511 [ERROR] [ekf_node-5]: process[ekf_node-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1775611110.9779441 [ERROR] [rplidar_node-2]: process[rplidar_node-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1775611110.9786158 [INFO] [component_container_isolated-6]: sending signal 'SIGTERM' to process[component_container_isolated-6]
+1775611110.9795640 [INFO] [ekf_node-5]: sending signal 'SIGTERM' to process[ekf_node-5]
+1775611110.9806135 [INFO] [rplidar_node-2]: sending signal 'SIGTERM' to process[rplidar_node-2]
+1775611112.2787311 [INFO] [rplidar_node-2]: process has finished cleanly [pid 12395]
+1775611115.9719818 [ERROR] [component_container_isolated-6]: process[component_container_isolated-6] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1775611115.9734128 [ERROR] [ekf_node-5]: process[ekf_node-5] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1775611115.9749739 [INFO] [component_container_isolated-6]: sending signal 'SIGKILL' to process[component_container_isolated-6]
+1775611115.9799793 [INFO] [ekf_node-5]: sending signal 'SIGKILL' to process[ekf_node-5]
+1775611115.9913874 [ERROR] [ekf_node-5]: process has died [pid 12398, exit code -9, cmd '/opt/ros/jazzy/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_filter_node --params-file /home/navi/ros2_ws/install/navi_robot/share/navi_robot/config/ekf.yaml'].
+1775611116.0026007 [ERROR] [component_container_isolated-6]: process has died [pid 12399, exit code -9, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/launch_params_q6ds_iqb --params-file /tmp/launch_params_nt9fxj90 -r /tf:=tf -r /tf_static:=tf_static'].

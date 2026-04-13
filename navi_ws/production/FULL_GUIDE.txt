@@ -1,0 +1,882 @@
+================================================================================
+NAVI ROBOT — COMPLETE OPERATIONAL GUIDE
+================================================================================
+Everything you need to go from powered-off hardware to a fully navigating robot.
+Read the whole section before running any commands in it.
+
+Last updated: 2026-04-04
+Hardware:     Arduino Uno R4 Minima + RPLidar A1 + Raspberry Pi 5
+Software:     ROS2 Jazzy + Nav2
+
+================================================================================
+CONTENTS
+================================================================================
+  PART 0  —  One-Time Setup (do this once, ever)
+  PART 1  —  Hardware Connections
+  PART 2  —  Every Time You Power On
+  PART 3  —  Make a Map (do this when mapping a new space)
+  PART 4  —  Test the Arduino (do after flashing or rewiring)
+  PART 5  —  Carry Test (do after mapping, sets up named locations)
+  PART 6  —  Full Autonomous Navigation
+  PART 7  —  Adding or Changing Named Locations
+  PART 8  —  Troubleshooting
+
+================================================================================
+PART 0 — ONE-TIME SETUP
+================================================================================
+Only do this section once. If the workspace is already built and the Arduino
+libraries are installed, skip to Part 1.
+
+--------------------------------------------------------------------------------
+0.1  Verify ROS2 is installed
+--------------------------------------------------------------------------------
+  echo $ROS_DISTRO
+
+  Should print: jazzy
+  If empty: ROS2 is not installed. Install it before continuing.
+
+--------------------------------------------------------------------------------
+0.2  Verify arduino-cli is installed
+--------------------------------------------------------------------------------
+  arduino-cli version
+
+  Should print a version number.
+  arduino-cli is installed at /usr/local/bin/ (not snap).
+
+--------------------------------------------------------------------------------
+0.3  Install Arduino libraries (one time)
+--------------------------------------------------------------------------------
+  arduino-cli lib install \
+    "Adafruit MCP23017 Arduino Library" \
+    "Adafruit BNO055" \
+    "Adafruit Unified Sensor" \
+    "Adafruit BusIO"
+
+  These are needed for the BNO055 IMU and MCP23017 I/O expander.
+
+--------------------------------------------------------------------------------
+0.4  Install the Arduino R4 Minima board core (one time)
+--------------------------------------------------------------------------------
+  arduino-cli core install arduino:renesas_uno
+
+  Verify with:
+  arduino-cli board listall | grep -i "r4 minima"
+  Should show: Arduino UNO R4 Minima   arduino:renesas_uno:minima
+
+--------------------------------------------------------------------------------
+0.5  Build the ROS2 workspace (one time, and after any code changes)
+--------------------------------------------------------------------------------
+  cd ~/ros2_ws
+  source /opt/ros/jazzy/setup.bash
+  colcon build
+  source install/setup.bash
+
+  If you only changed navi_robot or navi_imu_bridge:
+  colcon build --packages-select navi_robot navi_imu_bridge
+
+--------------------------------------------------------------------------------
+0.6  Add workspace source to shell profile (one time)
+--------------------------------------------------------------------------------
+  So you don't have to source every terminal:
+
+  echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+  echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
+
+  Then restart terminals or run:  source ~/.bashrc
+
+================================================================================
+PART 1 — HARDWARE CONNECTIONS
+================================================================================
+
+--------------------------------------------------------------------------------
+1.1  Arduino Uno R4 Minima connections
+--------------------------------------------------------------------------------
+
+  BNO055 IMU (I2C — shared bus with MCP23017):
+    BNO055 VIN  →  Arduino 3.3V or 5V
+    BNO055 GND  →  Arduino GND
+    BNO055 SDA  →  Arduino A4
+    BNO055 SCL  →  Arduino A5
+    BNO055 ADR  →  GND (sets I2C address to 0x28)
+
+  MCP23017 I/O expander (I2C — same SDA/SCL as BNO055):
+    MCP23017 VDD  →  Arduino 5V
+    MCP23017 GND  →  Arduino GND
+    MCP23017 SDA  →  Arduino A4
+    MCP23017 SCL  →  Arduino A5
+    MCP23017 A0/A1/A2 → GND (sets address to 0x27)
+
+  Ultrasonic sensors (TRIG via MCP23017, ECHO direct to Uno):
+    Front sensor TRIG → MCP23017 pin 0
+    Left  sensor TRIG → MCP23017 pin 1
+    Right sensor TRIG → MCP23017 pin 2
+    Back  sensor TRIG → MCP23017 pin 3
+    Front sensor ECHO → Arduino pin 2
+    Left  sensor ECHO → Arduino pin 3
+    Right sensor ECHO → Arduino pin 4
+    Back  sensor ECHO → Arduino pin 9
+
+  Left BTS7960 motor driver:
+    RPWM  →  Arduino pin 13
+    LPWM  →  Arduino pin 10
+    R_EN  →  Arduino pin 11
+    L_EN  →  Arduino pin 12
+    VCC   →  Arduino 5V
+    GND   →  Arduino GND + motor power GND
+    Motor →  Left drive motor terminals
+
+  Right BTS7960 motor driver:
+    RPWM  →  Arduino pin 5
+    LPWM  →  Arduino pin 6
+    R_EN  →  Arduino pin 7
+    L_EN  →  Arduino pin 8
+    VCC   →  Arduino 5V
+    GND   →  Arduino GND + motor power GND
+    Motor →  Right drive motor terminals
+
+  Joystick:
+    X axis  →  Arduino A0
+    Y axis  →  Arduino A1
+    VCC     →  Arduino 5V
+    GND     →  Arduino GND
+
+  USB-C:
+    Arduino USB-C  →  Raspberry Pi USB port
+    This is the serial communication link AND how you flash the Arduino.
+
+--------------------------------------------------------------------------------
+1.2  LIDAR
+--------------------------------------------------------------------------------
+  RPLidar A1 USB cable → Raspberry Pi USB port
+  Should appear as /dev/ttyUSB0
+
+  Check:  ls /dev/ttyUSB*
+  If not showing up: check cable and try a different USB port.
+
+  Permissions (if getting permission denied):
+    sudo usermod -aG dialout $USER
+    Then log out and back in.
+
+--------------------------------------------------------------------------------
+1.3  Check both ports are present
+--------------------------------------------------------------------------------
+  ls /dev/ttyACM0   # Arduino
+  ls /dev/ttyUSB0   # LIDAR
+
+  Both must exist before running anything.
+
+================================================================================
+PART 2 — EVERY TIME YOU POWER ON
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1  Check connections
+--------------------------------------------------------------------------------
+  ls /dev/ttyACM0 /dev/ttyUSB0
+
+  Both should exist. If either is missing, check the USB cables.
+
+--------------------------------------------------------------------------------
+2.2  Flash the Arduino (only needed after code changes)
+--------------------------------------------------------------------------------
+  See Part 4 for the full Arduino flashing and test procedure.
+  If you flashed the Arduino recently and nothing changed, skip this.
+
+--------------------------------------------------------------------------------
+2.3  Source ROS2 (every new terminal)
+--------------------------------------------------------------------------------
+  source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash
+
+  If you added this to ~/.bashrc (Part 0.6), new terminals are already sourced.
+
+================================================================================
+PART 3 — MAKE A MAP
+================================================================================
+Do this section when mapping a new space or remapping the current space.
+If you already have a good map at /home/navi/my_map.yaml, skip to Part 4.
+
+You will drive the robot around the space manually using the joystick while
+SLAM builds the map from the LIDAR. Take your time — slow, steady, complete
+coverage makes a better map.
+
+You need 5 terminals for this section.
+
+--------------------------------------------------------------------------------
+3.1  Terminal 1 — LIDAR
+--------------------------------------------------------------------------------
+  ros2 launch rplidar_ros rplidar_a1_launch.py
+
+  Wait for it to print scan data. The LIDAR motor should spin up.
+  Leave this running.
+
+--------------------------------------------------------------------------------
+3.2  Terminal 2 — Robot state publisher (TF frames from URDF)
+--------------------------------------------------------------------------------
+  ros2 run robot_state_publisher robot_state_publisher \
+    --ros-args -p robot_description:="$(xacro ~/ros2_ws/src/navi_robot/urdf/navi.urdf.xacro)"
+
+  This publishes the base_link → laser transform so slam_toolbox
+  knows where the LIDAR is relative to the robot centre.
+  Leave this running.
+
+--------------------------------------------------------------------------------
+3.3  Terminal 3 — Laser odometry (rf2o)
+--------------------------------------------------------------------------------
+  ros2 run rf2o_laser_odometry rf2o_laser_odometry_node \
+    --ros-args \
+    -p laser_scan_topic:=/scan \
+    -p odom_topic:=/odom_rf2o \
+    -p publish_tf:=true \
+    -p base_frame_id:=base_link \
+    -p odom_frame_id:=odom \
+    -p freq:=20.0
+
+  This gives slam_toolbox the odometry it needs.
+  It will start properly once the LIDAR has a few scans.
+  Leave this running.
+
+--------------------------------------------------------------------------------
+3.4  Terminal 4 — slam_toolbox
+--------------------------------------------------------------------------------
+  ros2 launch slam_toolbox online_async_launch.py \
+    use_sim_time:=false
+
+  slam_toolbox will subscribe to /scan and /odom and start building a map.
+  The map is published to /map in real time.
+  Leave this running.
+
+--------------------------------------------------------------------------------
+3.5  Terminal 5 — RViz2 (to see the map being built)
+--------------------------------------------------------------------------------
+  rviz2
+
+  In RViz2:
+  - Change Fixed Frame (top left) from "map" to... "map" (should already work)
+  - Click Add (bottom left)
+  - Add → By topic → /map → Map    (shows the map being built)
+  - Add → By topic → /scan → LaserScan   (shows current LIDAR readings)
+  - Add → By display type → TF   (shows the TF tree, useful for debugging)
+
+  You should see the map growing as the robot moves.
+
+--------------------------------------------------------------------------------
+3.6  Drive the robot to build the map
+--------------------------------------------------------------------------------
+  Use the joystick to drive the robot around.
+
+  Mapping tips:
+  - Drive slowly — around 0.2 m/s or slower
+  - Cover the entire area you want the robot to navigate
+  - Go along all walls at close range (within 2-3 m)
+  - Drive through all doorways and corridors
+  - Make full loops — start and end at the same point
+  - If the map looks distorted or drifting, slow down more
+  - The more overlap between scans the better the map
+
+  Do not:
+  - Drive fast — rf2o can lose tracking
+  - Make sharp turns at speed
+  - Map outside the area the robot will actually navigate
+
+  When the map looks complete in RViz2, continue to 3.7.
+
+--------------------------------------------------------------------------------
+3.7  Save the map
+--------------------------------------------------------------------------------
+  Open a new terminal and run:
+
+  ros2 run nav2_map_server map_saver_cli \
+    -f /home/navi/my_map
+
+  This creates two files:
+    /home/navi/my_map.yaml    — map metadata
+    /home/navi/my_map.pgm     — map image
+
+  Verify the files exist:
+  ls -lh /home/navi/my_map.*
+
+  The .yaml file should look something like:
+    image: my_map.pgm
+    resolution: 0.050
+    origin: [-x.xxx, -y.yyy, 0]
+    ...
+
+--------------------------------------------------------------------------------
+3.8  Stop all mapping terminals
+--------------------------------------------------------------------------------
+  Press Ctrl+C in each of the 5 terminals (3.1 through 3.5).
+
+  You now have a map. Continue to Part 4.
+
+================================================================================
+PART 4 — TEST THE ARDUINO
+================================================================================
+Run this after flashing the Arduino, after rewiring anything, or any time you
+want to verify the Arduino and Pi are communicating correctly.
+
+--------------------------------------------------------------------------------
+4.1  Flash the Arduino
+--------------------------------------------------------------------------------
+  SKETCH="/home/navi/navi_ws/production/arduino/navi_uno"
+
+  Compile:
+  arduino-cli compile --fqbn arduino:renesas_uno:minima "$SKETCH"
+
+  If compile fails:
+    "No such file or directory" for a .h file → run Part 0.3 (install libraries)
+    "board not found" → run Part 0.4 (install board core)
+
+  Upload (Arduino must be plugged in via USB-C to /dev/ttyACM0):
+  arduino-cli upload --fqbn arduino:renesas_uno:minima \
+    --port /dev/ttyACM0 "$SKETCH"
+
+  If upload fails:
+    "Permission denied" → sudo usermod -aG dialout $USER, then log out and in
+    "No device found" → check USB cable, check ls /dev/ttyACM0 exists
+
+--------------------------------------------------------------------------------
+4.2  Run the Arduino test
+--------------------------------------------------------------------------------
+  cd ~/navi_ws/production/pythonFiles
+
+  Bench test (safe, no motors move — use this on a desk):
+  python3 test_uno.py --no-drive
+
+  Full test (motors will move for 2 seconds — clear the robot first):
+  python3 test_uno.py
+
+  Expected output:
+    Step 1 — Startup
+      ✓ Heartbeat received
+      ✓ IMU data received
+      ✓ Ultrasonic data received
+    Step 2 — PING → ACK
+      ✓ ACK received
+    Step 3 — DRIVE → ACK (full test only)
+      ✓ DRIVE ACK received
+      (motors run for 2 seconds, ultrasonic shown live)
+    Step 4 — STOP → ACK (full test only)
+      ✓ STOP ACK received
+    Summary
+      ✓ All tests passed
+
+  If a test fails, see Part 8 — Troubleshooting.
+
+================================================================================
+PART 5 — CARRY TEST
+================================================================================
+Run this section after mapping (Part 3). You carry the Pi + LIDAR around the
+mapped space to:
+  a) Verify AMCL localization works in the real environment
+  b) Record real map coordinates for all the named locations the robot needs
+
+You do not need the Arduino or motors for this section.
+You need 2 terminals and you will be walking around with the Pi.
+
+--------------------------------------------------------------------------------
+5.1  Terminal 1 — Start the minimal Nav2 stack
+--------------------------------------------------------------------------------
+  ros2 launch navi_robot carry_test.launch.py
+
+  Optional — specify a different map:
+  ros2 launch navi_robot carry_test.launch.py map:=/home/navi/my_map.yaml
+
+  Wait until you see messages like:
+    [lifecycle_manager_localization]: Managed nodes are active
+    [lifecycle_manager_navigation]: Managed nodes are active
+
+  This starts: LIDAR, robot_state_publisher, rf2o, map_server, AMCL, planner.
+  Leave this running.
+
+--------------------------------------------------------------------------------
+5.2  Terminal 2 — Run the interactive carry test
+--------------------------------------------------------------------------------
+  ros2 run navi_robot carry_test
+
+  Press Enter when the launch file is running.
+
+  The script guides you through 5 steps:
+
+  STEP 1 — LIDAR CHECK
+    The script waits up to 10 seconds for LIDAR scans.
+    Should pass immediately if the LIDAR is spinning.
+    If it fails: check /dev/ttyUSB0 exists and LIDAR is powered.
+
+  STEP 2 — ODOMETRY CHECK
+    The script waits for rf2o to start tracking.
+    Move the LIDAR slightly if it takes more than a few seconds.
+    rf2o needs at least 2 different scans to start publishing.
+
+  STEP 3 — GLOBAL LOCALIZATION
+    Press Enter when ready to start walking.
+    The script calls the global localization service — AMCL scatters
+    guesses across the entire map simultaneously.
+    Walk around the space slowly:
+      - Walk along walls
+      - Turn corners
+      - Go through doorways
+      - The more variety in directions and positions the better
+    The script shows your estimated position and uncertainty live:
+      Position: (+1.23, -0.45) m   Uncertainty: ±0.42 m   Quality: Fair
+    It stops automatically when uncertainty drops below 0.30 m (Good).
+    This usually takes 30-90 seconds of walking.
+    Press Ctrl+C to move on early if it is taking too long.
+
+  STEP 4 — CONFIRM LOCALIZATION
+    The script spins for 15 more seconds while you keep walking.
+    At the end it asks: "Does the position on the map look correct? (y/n)"
+    If you have RViz2 open (optional), you can visually verify.
+    Type y to continue.
+    If the position looks wrong, type n — the script notes it and continues.
+    (If localization is consistently wrong, the map may not match the space.)
+
+  STEP 5 — RECORD LOCATIONS
+    You will now record all the named locations the robot should know about.
+    For each location:
+      1. Walk to the spot
+      2. Stand still
+      3. Press Enter
+      4. Type a name for that location (e.g. "dock", "kitchen", "room_a")
+    Repeat for every location. Record at least 2.
+    When done, type "done".
+
+    Good locations to record:
+      dock      — where the robot starts / charges
+      Any room or area the robot will be sent to
+
+    Naming rules:
+      - Lowercase, no spaces (use underscores: room_a, charging_dock)
+      - Names are what you type in the terminal commander later
+
+    After you type "done" the script tests path planning between every
+    pair of locations and prints the distance and estimated travel time.
+    If any pair shows "no path found" — that location may be inside a
+    wall or obstacle on the map. Re-record it from a slightly different spot.
+
+    The locations are saved to:
+    ~/ros2_ws/src/navi_robot/config/locations.yaml
+
+--------------------------------------------------------------------------------
+5.3  Rebuild after carry test
+--------------------------------------------------------------------------------
+  IMPORTANT: After the carry test saves new locations, you must rebuild
+  so the installed copy is updated.
+
+  cd ~/ros2_ws
+  colcon build --packages-select navi_robot
+  source install/setup.bash
+
+--------------------------------------------------------------------------------
+5.4  Verify locations.yaml looks right
+--------------------------------------------------------------------------------
+  cat ~/ros2_ws/src/navi_robot/config/locations.yaml
+
+  You should see your location names with real x/y/yaw values.
+  Example:
+    locations:
+      dock:
+        x: -1.2345
+        y: 0.6789
+        yaw: 1.5708
+      kitchen:
+        x: 3.4567
+        y: -2.1234
+        yaw: 0.0
+
+  If any coordinates look wrong (e.g. 999.0 or 0.0 for everything),
+  the carry test may not have had good localization when you recorded.
+  Re-run Part 5 to re-record those locations.
+
+================================================================================
+PART 6 — FULL AUTONOMOUS NAVIGATION
+================================================================================
+Prerequisites:
+  - Arduino flashed and tested (Part 4)
+  - Map exists at /home/navi/my_map.yaml (Part 3)
+  - Carry test done and navi_robot rebuilt (Part 5)
+  - Arduino plugged in at /dev/ttyACM0
+  - LIDAR plugged in at /dev/ttyUSB0
+
+--------------------------------------------------------------------------------
+6.1  Terminal 1 — Launch the full autonomous stack
+--------------------------------------------------------------------------------
+  ros2 launch navi_robot navi_nav2.launch.py
+
+  Optional arguments:
+  ros2 launch navi_robot navi_nav2.launch.py \
+    map:=/home/navi/my_map.yaml \
+    port:=/dev/ttyACM0
+
+  What starts:
+    - robot_state_publisher     (URDF → TF)
+    - rplidar                   (LIDAR → /scan)
+    - rf2o_laser_odometry       (scan matching → /odom_rf2o)
+    - serial_bridge             (Arduino → /imu/data, /cmd_vel → Arduino)
+    - robot_localization EKF    (rf2o + IMU → /odometry/filtered)
+    - startup_localizer         (automatic initial pose)
+    - Nav2 full stack           (map_server, AMCL, planner, controller, ...)
+
+  Wait until you see:
+    [lifecycle_manager_localization]: Managed nodes are active
+    [lifecycle_manager_navigation]: Managed nodes are active
+
+  Then the robot will start its startup sequence automatically:
+
+  STARTUP SEQUENCE (happens automatically, do not interrupt):
+    1. Waits 2 seconds for AMCL to initialise
+    2. Loads last saved pose from ~/.ros/navi_last_pose.yaml (if exists)
+       and publishes it to AMCL as a starting hint
+    3. Calls global localization to scatter particles across the map
+    4. Robot oscillates left and right slowly (0.3 rad/s)
+       while AMCL converges using LIDAR scans
+    5. When uncertainty drops below 0.3 m the robot stops oscillating
+    6. Nav2 is now ready for navigation commands
+
+  First boot with no saved pose: takes 30-90 seconds to localize.
+  Subsequent boots with saved pose: usually 10-30 seconds.
+  The pose is saved every 2 seconds during operation to ~/.ros/navi_last_pose.yaml
+
+  IMPORTANT: Make sure the robot has room to oscillate.
+  It rocks its back end left and right — keep at least 1 m clearance
+  behind and to the sides during startup.
+
+  You will see in the terminal:
+    [startup_localizer]: Global localisation triggered — spinning to converge…
+    [startup_localizer]: Localised! pos_std=0.12 m  yaw_std=8.3°
+
+  Once localised, the robot is ready.
+
+--------------------------------------------------------------------------------
+6.2  Terminal 2 — Send navigation goals
+--------------------------------------------------------------------------------
+  ros2 run navi_robot terminal_commander
+
+  Wait for:
+    Nav2 ready. Known locations: dock, kitchen, room_a ...
+
+  Commands:
+    list          — show all known locations
+    <name>        — send robot to that location
+    cancel        — cancel current navigation (robot stops)
+    quit          — exit the terminal commander
+
+  Example session:
+    navi> list
+    Known locations: dock, kitchen, room_a
+
+    navi> kitchen
+    Navigating to 'kitchen'...
+      3.24 m remaining…
+      1.87 m remaining…
+      0.43 m remaining…
+    Arrived at 'kitchen'.
+
+    navi> dock
+    Navigating to 'dock'...
+    ...
+    Arrived at 'dock'.
+
+    navi> quit
+
+  Navigation notes:
+    - The robot plans a path automatically around obstacles (from LIDAR)
+    - It navigates at up to 0.3 m/s
+    - The collision monitor will stop it if something unexpected is in the way
+    - If it gets stuck: type "cancel" and re-send the goal
+    - If localization drifts (robot seems confused about where it is):
+      cancel navigation, wait 30 seconds while robot is stationary,
+      AMCL will often self-correct from LIDAR scans
+
+--------------------------------------------------------------------------------
+6.3  Optional — Monitor in RViz2
+--------------------------------------------------------------------------------
+  Open a third terminal and run:
+
+  rviz2
+
+  Useful topics to add:
+    /map                 → Map           (the saved map)
+    /scan                → LaserScan     (current LIDAR readings)
+    /amcl_pose           → Pose          (current estimated position)
+    /particle_cloud      → PoseArray     (AMCL uncertainty cloud)
+    /plan                → Path          (planned route)
+    /local_costmap/costmap → Map         (local obstacle map)
+    /global_costmap/costmap → Map        (global obstacle map)
+
+  To add each: click Add → By topic → find the topic → select type
+
+================================================================================
+PART 7 — ADDING OR CHANGING NAMED LOCATIONS
+================================================================================
+
+--------------------------------------------------------------------------------
+7.1  Add a location manually
+--------------------------------------------------------------------------------
+  If you know the coordinates (from a carry test or /amcl_pose):
+
+  Edit the file:
+  nano ~/ros2_ws/src/navi_robot/config/locations.yaml
+
+  Add an entry under "locations:":
+    new_room:
+      x: 2.5000
+      y: -1.2000
+      yaw: 0.0
+
+  yaw is in radians:
+    0.0000  = facing along +x axis (east on the map)
+    1.5708  = facing along +y axis (north)
+    3.1416  = facing along -x axis (west)
+   -1.5708  = facing along -y axis (south)
+
+  After editing, rebuild:
+  cd ~/ros2_ws && colcon build --packages-select navi_robot
+
+--------------------------------------------------------------------------------
+7.2  Find coordinates of a specific spot
+--------------------------------------------------------------------------------
+  With the full Nav2 stack running (Part 6.1), drive or carry the robot
+  to the spot you want, then:
+
+  ros2 topic echo /amcl_pose --once
+
+  Look for:
+    pose:
+      pose:
+        position:
+          x: 2.3456
+          y: -1.2345
+          z: 0.0
+        orientation:
+          x: 0.0
+          y: 0.0
+          z: 0.7071
+          w: 0.7071
+
+  Convert orientation z/w to yaw:
+    yaw = 2 * arctan2(z, w)
+    e.g. z=0.7071, w=0.7071 → yaw = 1.5708 rad (90 degrees)
+
+  Or use the carry test (Part 5) which does this automatically.
+
+--------------------------------------------------------------------------------
+7.3  Remove a location
+--------------------------------------------------------------------------------
+  Edit locations.yaml and delete that location's block. Rebuild.
+
+================================================================================
+PART 8 — TROUBLESHOOTING
+================================================================================
+
+--------------------------------------------------------------------------------
+ARDUINO / SERIAL
+--------------------------------------------------------------------------------
+
+"No such file or directory: /dev/ttyACM0"
+  → Arduino is not plugged in or not powered
+  → Try a different USB cable (some cables are charge-only)
+  → Check: dmesg | tail -20 after plugging in
+
+"Permission denied: /dev/ttyACM0"
+  → Run: sudo usermod -aG dialout $USER
+  → Log out and log back in
+
+"No heartbeat received" in test_uno.py
+  → Arduino may not be flashed (run Part 4.1)
+  → Arduino may be in bootloader mode — unplug and replug USB
+  → Check: screen /dev/ttyACM0 115200 (press Ctrl+A then K to exit)
+    Should see "FULL MVP READY" and sensor data
+
+"No IMU data" in test_uno.py
+  → BNO055 not wired correctly
+  → Check SDA→A4, SCL→A5, VIN→3.3V or 5V, GND→GND
+  → Check I2C address: should be 0x28 (ADR pin to GND)
+  → Check: arduino-cli monitor --port /dev/ttyACM0 --config baudrate=115200
+    Should see "BNO055 FAIL" if not detected
+
+"No ultrasonic data"
+  → MCP23017 not responding
+  → Check I2C wiring (shared SDA/SCL) and address (A0/A1/A2 all to GND = 0x27)
+  → Check: arduino-cli monitor should show "MCP FAIL" if not detected
+
+"DRIVE command sent but motors don't move"
+  → Check BTS7960 enable pins (L_REN=11, L_LEN=12, R_REN=7, R_LEN=8)
+    Should all be wired and set HIGH by the Arduino
+  → Check motor power supply is connected to BTS7960
+  → Try the joystick — if joystick works but DRIVE doesn't, it's a software issue
+  → Ensure nothing else has the serial port open when running test_uno.py
+
+--------------------------------------------------------------------------------
+LIDAR
+--------------------------------------------------------------------------------
+
+"No LIDAR scans received" in carry test or mapping
+  → Check /dev/ttyUSB0 exists: ls /dev/ttyUSB*
+  → Check permissions: ls -la /dev/ttyUSB0 (should include dialout group)
+  → Try: sudo chmod 666 /dev/ttyUSB0 (temporary fix)
+  → Permanent fix: sudo usermod -aG dialout $USER
+
+LIDAR motor spins but no good scans in RViz2
+  → Check the frame_id in the rplidar launch matches URDF: should be "laser"
+  → Check base_link → laser transform is publishing (robot_state_publisher running)
+
+--------------------------------------------------------------------------------
+LOCALIZATION / AMCL
+--------------------------------------------------------------------------------
+
+Robot thinks it is in wrong location
+  → Stop navigation
+  → Wait 30 seconds stationary — AMCL may self-correct
+  → If still wrong: restart the Nav2 stack (Ctrl+C on Terminal 1, re-launch)
+  → The startup_localizer will re-run and re-localize
+
+AMCL never converges (uncertainty stays high forever)
+  → The map may not match the real environment
+    (furniture moved, new walls added, wrong map loaded)
+  → Re-map the space (Part 3) then redo carry test (Part 5)
+  → Check: ros2 topic echo /scan | head   (verify scans are publishing)
+
+"No path found" when sending a navigation goal
+  → The destination may be inside an obstacle on the map
+  → Check the location coordinates in locations.yaml — may need to re-record
+  → The robot may be stuck in an obstacle on the map — restart
+
+"Waited for transform" errors in Nav2 log
+  → TF tree is incomplete or a node hasn't started yet
+  → Wait 10-15 seconds after launch for all nodes to fully start
+  → Check: ros2 run tf2_ros tf2_echo map base_link
+    Should print transform data if tree is complete
+
+--------------------------------------------------------------------------------
+NAV2 / PATH PLANNING
+--------------------------------------------------------------------------------
+
+Robot plans path but gets stuck mid-navigation
+  → An obstacle not on the map is blocking the path
+  → Type "cancel" in terminal_commander, then re-send the goal
+  → Nav2 will replan around the new obstacle
+
+Robot overshoots goals or oscillates near the goal
+  → Tune xy_goal_tolerance in nav2_params.yaml (currently 0.25 m)
+  → Tune yaw_goal_tolerance (currently 0.25 rad)
+
+Robot moves too slow / too fast
+  → Edit nav2_params.yaml:
+    controller_server → FollowPath → desired_linear_vel (currently 0.3 m/s)
+  → Edit velocity_smoother → max_velocity (currently 0.5 m/s)
+  → Rebuild: colcon build --packages-select navi_robot
+
+Robot starts navigating before localizing
+  → The startup_localizer threshold may be too loose
+  → Edit startup_localizer.py: CONVERGED_POS_M (currently 0.3 m)
+  → Lower value = stricter, longer startup
+
+Carry test: "goal rejected" during path planning step
+  → AMCL may not be fully localised at that point
+  → Walk more in Step 3 to improve localization before recording locations
+  → The planner needs a valid map→base_link transform chain to accept goals
+
+--------------------------------------------------------------------------------
+BUILD ERRORS
+--------------------------------------------------------------------------------
+
+"colcon build" fails with import errors
+  → source /opt/ros/jazzy/setup.bash FIRST, then colcon build
+
+"package not found" when running ros2 launch/run
+  → source ~/ros2_ws/install/setup.bash
+  → Check the build succeeded: colcon build --packages-select navi_robot
+
+"DEG_TO_RAD redefined" Arduino compile error
+  → Use NAVI_DEG_TO_RAD in navi_integration.ino (already done)
+  → This macro is defined by the Arduino core and cannot be redefined
+
+--------------------------------------------------------------------------------
+QUICK DIAGNOSTIC COMMANDS
+--------------------------------------------------------------------------------
+
+Check what is publishing on /scan:
+  ros2 topic hz /scan       (should be ~10 Hz for RPLidar A1)
+
+Check if AMCL is publishing pose:
+  ros2 topic echo /amcl_pose --once
+
+Check full TF tree:
+  ros2 run tf2_tools view_frames   (creates a PDF of the TF tree)
+
+Check if Nav2 nodes are active:
+  ros2 node list | grep nav2
+
+Check serial port is accessible:
+  python3 -c "import serial; s=serial.Serial('/dev/ttyACM0',115200); print('OK'); s.close()"
+
+Monitor Arduino serial output raw:
+  screen /dev/ttyACM0 115200
+  (Press Ctrl+A then K to exit)
+
+================================================================================
+REFERENCE — ALL FILE LOCATIONS
+================================================================================
+
+Arduino:
+  Active sketch:
+    ~/navi_ws/production/arduino/navi_uno/navi_uno.ino
+    ~/navi_ws/production/arduino/navi_uno/navi_integration.ino
+  Old framework (not used):
+    ~/navi_ws/production/arduino/navi_comm/
+
+Python test:
+  ~/navi_ws/production/pythonFiles/test_uno.py
+  ~/navi_ws/production/pythonFiles/navi_comm/   (protocol library)
+
+ROS2 packages:
+  ~/ros2_ws/src/navi_robot/
+  ~/ros2_ws/src/navi_imu_bridge/
+  ~/ros2_ws/src/rf2o_laser_odometry/
+  ~/ros2_ws/src/rplidar_ros/
+
+Config files:
+  ~/ros2_ws/src/navi_robot/config/locations.yaml      ← edit this to add/change locations
+  ~/ros2_ws/src/navi_robot/config/nav2_params.yaml    ← Nav2 tuning
+  ~/ros2_ws/src/navi_robot/config/ekf.yaml            ← EKF tuning
+  ~/ros2_ws/src/navi_robot/config/carry_test_params.yaml
+
+Launch files:
+  ~/ros2_ws/src/navi_robot/launch/navi_nav2.launch.py     ← full stack
+  ~/ros2_ws/src/navi_robot/launch/carry_test.launch.py    ← carry test
+
+Map files:
+  /home/navi/my_map.yaml
+  /home/navi/my_map.pgm
+
+Saved pose (auto-generated at runtime):
+  ~/.ros/navi_last_pose.yaml
+
+Session notes:
+  ~/navi_ws/production/SESSION_2026_04_04.txt
+  ~/navi_ws/production/HOW_TO_RUN.txt
+  ~/navi_ws/production/FULL_GUIDE.txt  (this file)
+  ~/navi_ws/production/CLAUDE.md       (technical reference for Claude)
+
+================================================================================
+NORMAL WORKFLOW SUMMARY (once everything is set up)
+================================================================================
+
+Every session:
+
+  1. Plug in Arduino (USB-C → /dev/ttyACM0)
+  2. Plug in LIDAR (USB → /dev/ttyUSB0)
+  3. Power on robot
+  4. Open a terminal, run:
+       ros2 launch navi_robot navi_nav2.launch.py
+  5. Wait for "[startup_localizer]: Localised!" message (30-90 seconds)
+  6. Open second terminal, run:
+       ros2 run navi_robot terminal_commander
+  7. Type location names to send the robot places
+  8. When done: Ctrl+C both terminals
+
+That is the full normal operation.
+
+================================================================================
+END OF GUIDE
+================================================================================

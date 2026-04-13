@@ -1,0 +1,11 @@
+[INFO] [1775608384.625785718] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775608384.625939052] [map_saver]: Creating
+[INFO] [1775608384.626046978] [map_saver]: Configuring
+[INFO] [1775608384.642097986] [map_saver]: Saving map from 'map' topic to '/home/navi/my_map' file
+[WARN] [1775608384.642158893] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1775608384.642183782] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[ERROR] [1775608386.645914701] [map_saver]: Failed to spin map subscription
+[INFO] [1775608386.647425296] [map_saver]: Destroying

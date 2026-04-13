@@ -1,0 +1,7 @@
+1775607652.6819506 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-07-19-20-52-680553-navi-desktop-35273
+1775607652.6821473 [INFO] [launch]: Default logging verbosity is set to INFO
+1775607652.7703881 [INFO] [rplidar_node-1]: process started with pid [35276]
+1775607755.9617586 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775607760.9684534 [ERROR] [rplidar_node-1]: process[rplidar_node-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1775607760.9692175 [INFO] [rplidar_node-1]: sending signal 'SIGTERM' to process[rplidar_node-1]
+1775607760.9735358 [ERROR] [rplidar_node-1]: process has died [pid 35276, exit code -15, cmd '/home/navi/ros2_ws/install/rplidar_ros/lib/rplidar_ros/rplidar_node --ros-args -r __node:=rplidar_node --params-file /tmp/launch_params_k7n0g0vd'].

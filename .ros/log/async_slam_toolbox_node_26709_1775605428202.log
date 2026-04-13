@@ -1,0 +1,38 @@
+[INFO] [1775605428.242084869] [slam_toolbox]: Node using stack size 40000000
+[INFO] [1775605428.661142570] [slam_toolbox]: Configuring
+[INFO] [1775605428.675172847] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [1775605428.675734291] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [1775605428.709438041] [slam_toolbox]: Activating
+[INFO] [1775605428.904420569] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605428.634 for reason 'discarding message because the queue is full'
+[INFO] [1775605431.471468361] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605431.201 for reason 'discarding message because the queue is full'
+[INFO] [1775605434.026127288] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605433.756 for reason 'discarding message because the queue is full'
+[INFO] [1775605436.593307595] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605436.323 for reason 'discarding message because the queue is full'
+[INFO] [1775605439.159952985] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605438.890 for reason 'discarding message because the queue is full'
+[INFO] [1775605441.727045492] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605441.457 for reason 'discarding message because the queue is full'
+[WARN] [1775605442.749632066] [slam_toolbox]: Map Saver: Cannot save map, no map yet received on topic /map.
+[INFO] [1775605444.294045619] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605444.024 for reason 'discarding message because the queue is full'
+[INFO] [1775605446.861018309] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605446.591 for reason 'discarding message because the queue is full'
+[INFO] [1775605449.427777507] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605449.158 for reason 'discarding message because the queue is full'
+[INFO] [1775605451.994860638] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605451.725 for reason 'discarding message because the queue is full'
+[INFO] [1775605454.549549404] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605454.279 for reason 'discarding message because the queue is full'
+[INFO] [1775605457.116669883] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605456.847 for reason 'discarding message because the queue is full'
+[INFO] [1775605459.683630000] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605459.413 for reason 'discarding message because the queue is full'
+[INFO] [1775605462.250535068] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605461.980 for reason 'discarding message because the queue is full'
+[INFO] [1775605464.817468885] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605464.547 for reason 'discarding message because the queue is full'
+[INFO] [1775605467.384499949] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605467.114 for reason 'discarding message because the queue is full'
+[INFO] [1775605469.951395725] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605469.681 for reason 'discarding message because the queue is full'
+[INFO] [1775605472.518344712] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605472.248 for reason 'discarding message because the queue is full'
+[INFO] [1775605475.085547390] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605474.815 for reason 'discarding message because the queue is full'
+[INFO] [1775605477.652200540] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605477.382 for reason 'discarding message because the queue is full'
+[INFO] [1775605480.219219085] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605479.949 for reason 'discarding message because the queue is full'
+[INFO] [1775605482.786285508] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605482.516 for reason 'discarding message because the queue is full'
+[INFO] [1775605485.353353567] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605485.083 for reason 'discarding message because the queue is full'
+[INFO] [1775605487.920452652] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605487.650 for reason 'discarding message because the queue is full'
+[INFO] [1775605490.487393652] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605490.217 for reason 'discarding message because the queue is full'
+[INFO] [1775605493.054373695] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605492.784 for reason 'discarding message because the queue is full'
+[INFO] [1775605495.621245061] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605495.351 for reason 'discarding message because the queue is full'
+[INFO] [1775605498.188245304] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605497.918 for reason 'discarding message because the queue is full'
+[INFO] [1775605500.767367038] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605500.497 for reason 'discarding message because the queue is full'
+[INFO] [1775605503.334454424] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605503.064 for reason 'discarding message because the queue is full'
+[INFO] [1775605505.901398372] [slam_toolbox]: Message Filter dropping message: frame 'laser' at time 1775605505.632 for reason 'discarding message because the queue is full'
+[INFO] [1775605506.877679152] [rclcpp]: signal_handler(SIGINT/SIGTERM)

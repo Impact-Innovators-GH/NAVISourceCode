@@ -1,0 +1,165 @@
+[0.148s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'navi_robot']
+[0.148s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=4, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['navi_robot'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0xffff96029c70>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff970ee0f0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff970ee0f0>>)
+[0.205s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.206s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.206s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/navi/ros2_ws'
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.206s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.243s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.244s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extensions ['ignore', 'ignore_ament_install']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'ignore'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'ignore_ament_install'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extensions ['colcon_pkg']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'colcon_pkg'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extensions ['colcon_meta']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'colcon_meta'
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extensions ['ros']
+[0.245s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'ros'
+[0.250s] DEBUG:colcon.colcon_core.package_identification:Found ROS schema reference in package manifest in 'src/navi_imu_bridge'
+[0.250s] WARNING:colcon.colcon_core.package_identification:Failed to parse ROS package manifest in 'src/navi_imu_bridge': Error(s) in package 'src/navi_imu_bridge/package.xml':
+Invalid email "navi@navi" for person "navi"
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extensions ['cmake', 'python']
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'cmake'
+[0.250s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'python'
+[0.251s] DEBUG:colcon.colcon_core.package_identification:Python package in 'src/navi_imu_bridge' passes arguments to the setup() function which requires a different identification extension than 'python'
+[0.251s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extensions ['python_setup_py']
+[0.251s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_imu_bridge) by extension 'python_setup_py'
+[0.573s] DEBUG:colcon.colcon_core.package_identification:Package 'src/navi_imu_bridge' with type 'python' and name 'navi_imu_bridge'
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extensions ['ignore', 'ignore_ament_install']
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extension 'ignore'
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extension 'ignore_ament_install'
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extensions ['colcon_pkg']
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extension 'colcon_pkg'
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extensions ['colcon_meta']
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extension 'colcon_meta'
+[0.573s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extensions ['ros']
+[0.574s] Level 1:colcon.colcon_core.package_identification:_identify(src/navi_robot) by extension 'ros'
+[0.574s] DEBUG:colcon.colcon_core.package_identification:Package 'src/navi_robot' with type 'ros.ament_python' and name 'navi_robot'
+[0.574s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['ignore', 'ignore_ament_install']
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'ignore'
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'ignore_ament_install'
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['colcon_pkg']
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'colcon_pkg'
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['colcon_meta']
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'colcon_meta'
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extensions ['ros']
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(src/rf2o_laser_odometry) by extension 'ros'
+[0.576s] DEBUG:colcon.colcon_core.package_identification:Package 'src/rf2o_laser_odometry' with type 'ros.ament_cmake' and name 'rf2o_laser_odometry'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extensions ['ignore', 'ignore_ament_install']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extension 'ignore'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extension 'ignore_ament_install'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extensions ['colcon_pkg']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extension 'colcon_pkg'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extensions ['colcon_meta']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extension 'colcon_meta'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extensions ['ros']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(src/rplidar_ros) by extension 'ros'
+[0.577s] DEBUG:colcon.colcon_core.package_identification:Package 'src/rplidar_ros' with type 'ros.ament_cmake' and name 'rplidar_ros'
+[0.577s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.577s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.577s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.577s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.577s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.602s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'navi_imu_bridge' in 'src/navi_imu_bridge'
+[0.602s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rf2o_laser_odometry' in 'src/rf2o_laser_odometry'
+[0.602s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rplidar_ros' in 'src/rplidar_ros'
+[0.603s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.603s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.607s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 385 installed packages in /opt/ros/jazzy
+[0.609s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'cmake_args' from command line to 'None'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'cmake_target' from command line to 'None'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'cmake_clean_cache' from command line to 'False'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'cmake_clean_first' from command line to 'False'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'cmake_force_configure' from command line to 'False'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'ament_cmake_args' from command line to 'None'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'catkin_cmake_args' from command line to 'None'
+[0.684s] Level 5:colcon.colcon_core.verb:set package 'navi_robot' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.684s] DEBUG:colcon.colcon_core.verb:Building package 'navi_robot' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/navi/ros2_ws/build/navi_robot', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/navi/ros2_ws/install/navi_robot', 'merge_install': False, 'path': '/home/navi/ros2_ws/src/navi_robot', 'symlink_install': False, 'test_result_base': None}
+[0.684s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.686s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.686s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/navi/ros2_ws/src/navi_robot' with build type 'ament_python'
+[0.686s] Level 1:colcon.colcon_core.shell:create_environment_hook('navi_robot', 'ament_prefix_path')
+[0.688s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.689s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/hook/ament_prefix_path.ps1'
+[0.689s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/hook/ament_prefix_path.dsv'
+[0.690s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/hook/ament_prefix_path.sh'
+[0.691s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.691s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.015s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/navi/ros2_ws/src/navi_robot'
+[1.016s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.016s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.869s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/navi/ros2_ws/src/navi_robot': AMENT_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_robot build --build-base /home/navi/ros2_ws/build/navi_robot/build install --record /home/navi/ros2_ws/build/navi_robot/install.log --single-version-externally-managed install_data
+[2.649s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/navi/ros2_ws/src/navi_robot' returned '0': AMENT_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_robot build --build-base /home/navi/ros2_ws/build/navi_robot/build install --record /home/navi/ros2_ws/build/navi_robot/install.log --single-version-externally-managed install_data
+[2.652s] Level 1:colcon.colcon_core.environment:checking '/home/navi/ros2_ws/install/navi_robot' for CMake module files
+[2.652s] Level 1:colcon.colcon_core.environment:checking '/home/navi/ros2_ws/install/navi_robot' for CMake config files
+[2.653s] Level 1:colcon.colcon_core.environment:checking '/home/navi/ros2_ws/install/navi_robot/lib'
+[2.654s] Level 1:colcon.colcon_core.environment:checking '/home/navi/ros2_ws/install/navi_robot/bin'
+[2.654s] Level 1:colcon.colcon_core.environment:checking '/home/navi/ros2_ws/install/navi_robot/lib/pkgconfig/navi_robot.pc'
+[2.654s] Level 1:colcon.colcon_core.environment:checking '/home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages'
+[2.654s] Level 1:colcon.colcon_core.shell:create_environment_hook('navi_robot', 'pythonpath')
+[2.654s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/hook/pythonpath.ps1'
+[2.655s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/hook/pythonpath.dsv'
+[2.656s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/hook/pythonpath.sh'
+[2.657s] Level 1:colcon.colcon_core.environment:checking '/home/navi/ros2_ws/install/navi_robot/bin'
+[2.657s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(navi_robot)
+[2.657s] INFO:colcon.colcon_core.shell:Creating package script '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/package.ps1'
+[2.659s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/package.dsv'
+[2.659s] INFO:colcon.colcon_core.shell:Creating package script '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/package.sh'
+[2.660s] INFO:colcon.colcon_core.shell:Creating package script '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/package.bash'
+[2.661s] INFO:colcon.colcon_core.shell:Creating package script '/home/navi/ros2_ws/install/navi_robot/share/navi_robot/package.zsh'
+[2.662s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/navi/ros2_ws/install/navi_robot/share/colcon-core/packages/navi_robot)
+[2.663s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[2.663s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[2.663s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[2.663s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[2.664s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[2.664s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/navi/ros2_ws/install/local_setup.ps1'
+[2.665s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/navi/ros2_ws/install/_local_setup_util_ps1.py'
+[2.667s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/navi/ros2_ws/install/setup.ps1'
+[2.668s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/navi/ros2_ws/install/local_setup.sh'
+[2.669s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/navi/ros2_ws/install/_local_setup_util_sh.py'
+[2.670s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/navi/ros2_ws/install/setup.sh'
+[2.671s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/navi/ros2_ws/install/local_setup.bash'
+[2.671s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/navi/ros2_ws/install/setup.bash'
+[2.674s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/navi/ros2_ws/install/local_setup.zsh'
+[2.675s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/navi/ros2_ws/install/setup.zsh'

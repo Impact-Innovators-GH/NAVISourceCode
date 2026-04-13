@@ -1,0 +1,5 @@
+1775256719.9460130 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-03-17-51-59-943226-navi-desktop-2821
+1775256719.9462335 [INFO] [launch]: Default logging verbosity is set to INFO
+1775256720.1604364 [INFO] [rplidar_node-1]: process started with pid [2825]
+1775257094.7321966 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775257095.9161222 [INFO] [rplidar_node-1]: process has finished cleanly [pid 2825]

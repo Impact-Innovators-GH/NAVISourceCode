@@ -1,0 +1,14 @@
+[INFO] [1775251983.032355664] [docking_server]: 
+	docking_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775251983.032675597] [docking_server]: Creating docking_server
+[INFO] [1775251985.290568748] [docking_server]: Configuring docking_server
+[INFO] [1775251985.290863849] [docking_server]: Controller frequency set to 50.0000Hz
+[INFO] [1775251985.384841332] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[WARN] [1775251985.401206336] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [1775251985.401453013] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[INFO] [1775252005.577362231] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1775252005.577498598] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[INFO] [1775252005.577618632] [docking_server]: Cleaning up docking_server
+[INFO] [1775252005.707895445] [docking_server]: Destroying bond (docking_server) to lifecycle manager.

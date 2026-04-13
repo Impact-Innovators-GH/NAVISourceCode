@@ -1,0 +1,5 @@
+1775256734.2487557 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-03-17-52-14-246968-navi-desktop-3010
+1775256734.2489870 [INFO] [launch]: Default logging verbosity is set to INFO
+1775256734.3716178 [INFO] [rf2o_laser_odometry_node-1]: process started with pid [3014]
+1775257093.2971570 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775257093.4444764 [INFO] [rf2o_laser_odometry_node-1]: process has finished cleanly [pid 3014]

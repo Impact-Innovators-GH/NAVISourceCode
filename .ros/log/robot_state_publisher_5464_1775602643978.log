@@ -1,0 +1,2 @@
+[WARN] [1775602644.033597744] [robot_state_publisher]: No robot_description parameter, but command-line argument available.  Assuming argument is name of URDF file.  This backwards compatibility fallback will be removed in the future.
+[FATAL] [1775602644.034371850] [robot_state_publisher]: Failed to open URDF file:  : No such file or directory

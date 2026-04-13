@@ -1,0 +1,25 @@
+[INFO] [1775255710.832123788] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1775255710.832240730] [rviz2]: OpenGl version: 3.1 (GLSL 1.4)
+[INFO] [1775255710.919078912] [rviz2]: Stereo is NOT SUPPORTED
+[ERROR] [1775255720.214048341] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1775255720.150723 but the latest data is at time 1775255720.030111, when looking up transform from frame [laser] to frame [map]
+[INFO] [1775255720.561582650] [rviz]: Message Filter dropping message: frame 'laser' at time 1775255720.287 for reason 'unknown'
+[INFO] [1775255728.848775581] [rviz2]: Trying to create a map of size 117 x 156 using 1 swatches
+[ERROR] [1775255728.897888715] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1775255738.845189683] [rviz2]: Trying to create a map of size 152 x 173 using 1 swatches
+[INFO] [1775255739.860336891] [rviz2]: Trying to create a map of size 152 x 267 using 1 swatches
+[INFO] [1775255740.851496510] [rviz2]: Trying to create a map of size 157 x 282 using 1 swatches
+[INFO] [1775255741.864344603] [rviz2]: Trying to create a map of size 157 x 326 using 1 swatches
+[INFO] [1775255743.854787975] [rviz2]: Trying to create a map of size 202 x 326 using 1 swatches
+[INFO] [1775255744.843504851] [rviz2]: Trying to create a map of size 208 x 326 using 1 swatches
+[INFO] [1775255752.853139364] [rviz2]: Trying to create a map of size 227 x 328 using 1 swatches
+[INFO] [1775255753.874946653] [rviz2]: Trying to create a map of size 250 x 328 using 1 swatches
+[INFO] [1775255754.862945073] [rviz2]: Trying to create a map of size 295 x 328 using 1 swatches
+[INFO] [1775255754.964578495] [rviz]: Message Filter dropping message: frame 'laser' at time 1775255754.615 for reason 'unknown'
+[ERROR] [1775255780.404694482] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1775255780.221802 but the latest data is at time 1775255780.214586, when looking up transform from frame [laser] to frame [map]
+[INFO] [1775255781.867653961] [rviz2]: Trying to create a map of size 295 x 344 using 1 swatches
+[INFO] [1775255782.859704161] [rviz2]: Trying to create a map of size 295 x 350 using 1 swatches
+[INFO] [1775255801.868464608] [rviz2]: Trying to create a map of size 295 x 352 using 1 swatches
+[INFO] [1775255809.867613547] [rviz2]: Trying to create a map of size 295 x 363 using 1 swatches

@@ -1,0 +1,28 @@
+[0.014s] Invoking command in '/home/navi/ros2_ws/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/navi/ros2_ws/build/rf2o_laser_odometry -- -j4 -l4
+[0.135s] [ 40%] Built target rf2o_laser_odometry
+[0.151s] [ 60%] Building CXX object CMakeFiles/rf2o_laser_odometry_node.dir/src/CLaserOdometry2DNode.cpp.o
+[20.342s] [ 80%] Linking CXX executable rf2o_laser_odometry_node
+[23.245s] [100%] Built target rf2o_laser_odometry_node
+[23.268s] Invoked command in '/home/navi/ros2_ws/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/navi/ros2_ws/build/rf2o_laser_odometry -- -j4 -l4
+[23.289s] Invoking command in '/home/navi/ros2_ws/build/rf2o_laser_odometry': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/navi/ros2_ws/build/rf2o_laser_odometry
+[23.305s] -- Install configuration: ""
+[23.305s] -- Installing: /home/navi/ros2_ws/install/rf2o_laser_odometry/lib/rf2o_laser_odometry/rf2o_laser_odometry_node
+[23.341s] -- Set non-toolchain portion of runtime path of "/home/navi/ros2_ws/install/rf2o_laser_odometry/lib/rf2o_laser_odometry/rf2o_laser_odometry_node" to ""
+[23.341s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/launch
+[23.341s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/launch/rf2o_laser_odometry.launch.py
+[23.341s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/ament_index/resource_index/package_run_dependencies/rf2o_laser_odometry
+[23.341s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/ament_index/resource_index/parent_prefix_path/rf2o_laser_odometry
+[23.341s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/ament_prefix_path.sh
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/ament_prefix_path.dsv
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/path.sh
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/environment/path.dsv
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.bash
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.sh
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.zsh
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/local_setup.dsv
+[23.342s] -- Installing: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.dsv
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/ament_index/resource_index/packages/rf2o_laser_odometry
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/cmake/rf2o_laser_odometryConfig.cmake
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/cmake/rf2o_laser_odometryConfig-version.cmake
+[23.342s] -- Up-to-date: /home/navi/ros2_ws/install/rf2o_laser_odometry/share/rf2o_laser_odometry/package.xml
+[23.344s] Invoked command in '/home/navi/ros2_ws/build/rf2o_laser_odometry' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/navi/ros2_ws/build/rf2o_laser_odometry

@@ -1,0 +1,3 @@
+1775412883.2896059 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-05-13-14-43-288184-navi-desktop-6858
+1775412883.2898023 [INFO] [launch]: Default logging verbosity is set to INFO
+1775412883.5892186 [ERROR] [launch]: Caught exception in launch (see debug for traceback): "package 'navi_imu_bridge' not found, searching: ['/home/navi/ros2_ws/install/navi_robot', '/home/navi/ros2_ws/install/rplidar_ros', '/home/navi/ros2_ws/install/rf2o_laser_odometry', '/opt/ros/jazzy']"

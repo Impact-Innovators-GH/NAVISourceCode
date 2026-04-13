@@ -1,0 +1,8 @@
+[INFO] [1775608067.720800697] [rplidar_node]: RPLidar running on ROS2 package rplidar_ros. RPLIDAR SDK Version:2.1.0
+[INFO] [1775608067.739764655] [rplidar_node]: RPLidar S/N: 8FEAFA89C7E19EC8BCE499F0043D5670
+[INFO] [1775608067.739840302] [rplidar_node]: Firmware Ver: 1.29
+[INFO] [1775608067.739875394] [rplidar_node]: Hardware Rev: 7
+[INFO] [1775608067.741289715] [rplidar_node]: RPLidar health status : 0
+[INFO] [1775608067.741314937] [rplidar_node]: RPLidar health status : OK.
+[INFO] [1775608067.744334558] [rplidar_node]: Start
+[INFO] [1775608067.981071836] [rplidar_node]: current scan mode: Sensitivity, sample rate: 8 Khz, max_distance: 12.0 m, scan frequency:10.0 Hz, 

@@ -1,0 +1,25 @@
+# Named locations for Navi.
+# Coordinates are in the map frame (metres), matching your my_map.yaml origin.
+# yaw is in radians — 0 = facing +x, 1.5708 = facing +y, 3.1416 = facing -x
+#
+# To find coordinates: drive the robot to the spot manually, then read the
+# pose from:  ros2 topic echo /amcl_pose
+#
+# Add as many locations as you like. Names are case-insensitive at the terminal.
+
+locations:
+  dock:
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+
+  # Example — replace with real coordinates after mapping
+  room_a:
+    x: 2.0
+    y: 1.5
+    yaw: 0.0
+
+  room_b:
+    x: -1.5
+    y: 3.0
+    yaw: 1.5708

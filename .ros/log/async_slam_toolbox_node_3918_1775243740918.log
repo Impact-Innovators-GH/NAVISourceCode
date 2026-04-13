@@ -1,0 +1,6 @@
+[INFO] [1775243740.956379608] [slam_toolbox]: Node using stack size 40000000
+[INFO] [1775243741.239306093] [slam_toolbox]: Configuring
+[INFO] [1775243741.249797395] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [1775243741.250254467] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [1775243741.296390787] [slam_toolbox]: Activating
+[WARN] [1775243743.889352184] [slam_toolbox]: maximum laser range setting (20.0 m) exceeds the capabilities of the used Lidar (12.0 m)

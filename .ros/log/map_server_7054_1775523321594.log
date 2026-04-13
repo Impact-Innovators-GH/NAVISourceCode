@@ -1,0 +1,25 @@
+[INFO] [1775523321.804836937] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775523321.805339695] [map_server]: Creating
+[INFO] [1775523321.832807815] [map_server]: Configuring
+[INFO] [1775523321.832941963] [map_io]: Loading yaml file: /home/navi/my_map.yaml
+[INFO] [1775523321.834214922] [map_io]: resolution: 0.05
+[INFO] [1775523321.834412773] [map_io]: origin[0]: -8.46
+[INFO] [1775523321.834425514] [map_io]: origin[1]: -5.414
+[INFO] [1775523321.834432532] [map_io]: origin[2]: 0
+[INFO] [1775523321.834440717] [map_io]: free_thresh: 0.196
+[INFO] [1775523321.834453865] [map_io]: occupied_thresh: 0.65
+[INFO] [1775523321.834465106] [map_io]: mode: trinary
+[INFO] [1775523321.834474625] [map_io]: negate: 0
+[INFO] [1775523321.852580014] [map_io]: Loading image_file: /home/navi/my_map.pgm
+[INFO] [1775523321.859618140] [map_io]: Read map /home/navi/my_map.pgm: 342 X 232 map @ 0.05 m/cell
+[INFO] [1775523321.951131676] [map_server]: Activating
+[INFO] [1775523321.951583657] [map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1775523355.809858524] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1775523355.810062394] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1775523355.810188560] [map_server]: Deactivating
+[INFO] [1775523355.810230486] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1775523355.823229465] [map_server]: Cleaning up
+[INFO] [1775523355.823416872] [map_server]: Destroying bond (map_server) to lifecycle manager.

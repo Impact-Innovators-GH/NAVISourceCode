@@ -1,0 +1,184 @@
+HOW TO RUN — Navi Robot
+================================================================================
+Always source ROS2 before running any ros2 commands:
+  source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash
+
+================================================================================
+PART 1 — ARDUINO TEST (test_uno.py)
+================================================================================
+
+PURPOSE
+  Verifies the Arduino (navi_uno sketch) and Pi can talk to each other.
+  Checks: heartbeat, IMU data, ultrasonic data, PING/ACK, DRIVE/STOP.
+  Run this after flashing the Arduino and before any Nav2 testing.
+
+BEFORE YOU RUN
+  1. Flash the Arduino:
+       arduino-cli compile --fqbn arduino:renesas_uno:minima \
+           /home/navi/navi_ws/production/arduino/navi_uno
+       arduino-cli upload --fqbn arduino:renesas_uno:minima \
+           --port /dev/ttyACM0 \
+           /home/navi/navi_ws/production/arduino/navi_uno
+
+  2. Plug in the Arduino via USB-C → /dev/ttyACM0
+  3. Make sure BNO055 is wired: SDA→A4, SCL→A5 (shares bus with MCP23017)
+  4. Make sure nothing else has the serial port open
+
+RUN IT
+  cd ~/navi_ws/production/pythonFiles
+
+  Full test (motors WILL move for 2 seconds):
+    python3 test_uno.py
+
+  Bench test (no motors, safe on desk):
+    python3 test_uno.py --no-drive
+
+  Different port:
+    python3 test_uno.py --port /dev/ttyACM1
+
+WHAT TO EXPECT
+  Step 1 — Startup: listens 4 s, should show HBT, IMU, and ULTRA all passing
+  Step 2 — PING:    sends ping, Arduino replies with ACK
+  Step 3 — DRIVE:   motors run slow-forward for 2 s, ultrasonic shown live
+  Step 4 — STOP:    motors stop, ACK received
+
+  All green = Arduino is ready. Any red = check wiring / serial port.
+
+COMMON FAILURES
+  "No heartbeat received"     → Arduino not running, wrong port, or not flashed
+  "No IMU data"               → BNO055 not wired or wrong I2C address (should be 0x28)
+  "No ultrasonic data"        → MCP23017 not responding (check I2C address 0x27)
+  "No ACK for DRIVE"          → Serial conflict or Arduino not parsing protocol
+
+================================================================================
+PART 2 — WALKING / CARRY TEST (carry_test)
+================================================================================
+
+PURPOSE
+  First-time localization setup. You carry the Pi + LIDAR around the real
+  environment with no robot moving. At the end, locations.yaml is populated
+  with real map coordinates and Nav2 localization is verified working.
+
+  Run this before using the autonomous navigation stack.
+
+BEFORE YOU RUN
+  1. Have the map file ready: /home/navi/my_map.yaml
+     (already done — map was built in a previous session)
+  2. Plug in the LIDAR: USB → /dev/ttyUSB0
+  3. Build the workspace if not already done:
+       cd ~/ros2_ws
+       colcon build --packages-select navi_robot navi_imu_bridge
+  4. Source the workspace (see top of this file)
+
+RUN IT — you need two terminals
+
+  Terminal 1 — start the Nav2 stack:
+    ros2 launch navi_robot carry_test.launch.py
+
+    Optional: specify a different map:
+    ros2 launch navi_robot carry_test.launch.py map:=/path/to/map.yaml
+
+  Terminal 2 — run the interactive guide:
+    ros2 run navi_robot carry_test
+
+  Then follow the on-screen instructions. The script will tell you exactly
+  what to do at each step.
+
+WHAT TO EXPECT
+
+  Step 1 — LIDAR Check
+    Script waits for scans. Should pass in 2-3 seconds.
+
+  Step 2 — Odometry Check
+    Script waits for rf2o. Move the LIDAR slightly if it takes a while.
+
+  Step 3 — Global Localization
+    Press Enter to start. Walk around the environment slowly.
+    AMCL scatters guesses across the whole map and narrows them down
+    as it matches your LIDAR scans to the map.
+    Walk along walls, around corners. More variety = faster convergence.
+    Script shows: Position / Uncertainty / Quality in real time.
+    Stops automatically when uncertainty drops below 0.30 m (Good).
+    Takes 30-60 seconds typically.
+
+  Step 4 — Confirm Localization
+    Script spins for 15 more seconds. Keep walking.
+    Shows live position. At the end asks "Does this look right? (y/n)".
+    If you have RViz2 open you can visually verify the position on the map.
+
+  Step 5 — Record Locations
+    Walk to a spot, stand still, press Enter, type a name (e.g. "dock").
+    Repeat for every location the robot needs to know about.
+    Record at least 2 locations to test path planning.
+    When done type "done".
+
+    Script then tests path planning between every pair of locations.
+    Shows: distance and estimated travel time for each pair.
+
+  At the end: locations.yaml is saved to:
+    ~/ros2_ws/src/navi_robot/config/locations.yaml
+
+AFTER THE CARRY TEST
+  Rebuild to install the new locations:
+    cd ~/ros2_ws && colcon build --packages-select navi_robot
+
+  Then you are ready for full autonomous navigation (see below).
+
+================================================================================
+PART 3 — FULL AUTONOMOUS STACK
+================================================================================
+
+BEFORE YOU RUN
+  1. Arduino flashed and plugged in (/dev/ttyACM0)
+  2. LIDAR plugged in (/dev/ttyUSB0)
+  3. carry_test completed and navi_robot rebuilt with real locations
+  4. Workspace sourced
+
+RUN IT — Terminal 1
+
+  ros2 launch navi_robot navi_nav2.launch.py
+
+  On startup the robot will:
+    - Oscillate left/right while AMCL localizes (30-60 seconds)
+    - Stop moving once localized
+    - Nav2 is then ready for commands
+
+SEND GOALS — Terminal 2
+
+  ros2 run navi_robot terminal_commander
+
+  Commands:
+    list          show all known locations
+    <name>        send robot to that location (e.g. "dock", "room_a")
+    cancel        cancel current navigation
+    quit          exit
+
+================================================================================
+QUICK REFERENCE — File Locations
+================================================================================
+
+Arduino sketch:
+  ~/navi_ws/production/arduino/navi_uno/
+    navi_uno.ino              original code (do not modify)
+    navi_integration.ino      navi_comm additions
+
+Python test:
+  ~/navi_ws/production/pythonFiles/test_uno.py
+
+ROS2 package configs:
+  ~/ros2_ws/src/navi_robot/config/
+    locations.yaml            named locations (edit or populate via carry_test)
+    nav2_params.yaml          full Nav2 parameters
+    ekf.yaml                  robot_localization EKF config
+    carry_test_params.yaml    minimal params for carry test
+
+Launch files:
+  ~/ros2_ws/src/navi_robot/launch/
+    navi_nav2.launch.py       full autonomous stack
+    carry_test.launch.py      minimal stack for carry test
+
+Map file:
+  /home/navi/my_map.yaml
+  /home/navi/my_map.pgm
+
+================================================================================

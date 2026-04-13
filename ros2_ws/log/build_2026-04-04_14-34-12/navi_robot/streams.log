@@ -1,0 +1,39 @@
+[1.716s] Invoking command in '/home/navi/ros2_ws/src/navi_robot': AMENT_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_robot build --build-base /home/navi/ros2_ws/build/navi_robot/build install --record /home/navi/ros2_ws/build/navi_robot/install.log --single-version-externally-managed install_data
+[2.077s] running egg_info
+[2.077s] creating ../../build/navi_robot/navi_robot.egg-info
+[2.102s] writing ../../build/navi_robot/navi_robot.egg-info/PKG-INFO
+[2.102s] writing dependency_links to ../../build/navi_robot/navi_robot.egg-info/dependency_links.txt
+[2.102s] writing requirements to ../../build/navi_robot/navi_robot.egg-info/requires.txt
+[2.103s] writing top-level names to ../../build/navi_robot/navi_robot.egg-info/top_level.txt
+[2.103s] writing manifest file '../../build/navi_robot/navi_robot.egg-info/SOURCES.txt'
+[2.154s] reading manifest file '../../build/navi_robot/navi_robot.egg-info/SOURCES.txt'
+[2.155s] writing manifest file '../../build/navi_robot/navi_robot.egg-info/SOURCES.txt'
+[2.155s] running build
+[2.155s] running build_py
+[2.156s] creating /home/navi/ros2_ws/build/navi_robot/build
+[2.156s] creating /home/navi/ros2_ws/build/navi_robot/build/lib
+[2.156s] creating /home/navi/ros2_ws/build/navi_robot/build/lib/navi_robot
+[2.156s] copying navi_robot/__init__.py -> /home/navi/ros2_ws/build/navi_robot/build/lib/navi_robot
+[2.156s] running install
+[2.166s] running install_lib
+[2.191s] creating /home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages/navi_robot
+[2.191s] copying /home/navi/ros2_ws/build/navi_robot/build/lib/navi_robot/__init__.py -> /home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages/navi_robot
+[2.192s] byte-compiling /home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages/navi_robot/__init__.py to __init__.cpython-312.pyc
+[2.192s] running install_data
+[2.192s] creating /home/navi/ros2_ws/install/navi_robot/share/ament_index
+[2.193s] creating /home/navi/ros2_ws/install/navi_robot/share/ament_index/resource_index
+[2.193s] creating /home/navi/ros2_ws/install/navi_robot/share/ament_index/resource_index/packages
+[2.193s] copying resource/navi_robot -> /home/navi/ros2_ws/install/navi_robot/share/ament_index/resource_index/packages
+[2.193s] copying package.xml -> /home/navi/ros2_ws/install/navi_robot/share/navi_robot
+[2.193s] creating /home/navi/ros2_ws/install/navi_robot/share/navi_robot/urdf
+[2.193s] copying urdf/navi.urdf.xacro -> /home/navi/ros2_ws/install/navi_robot/share/navi_robot/urdf
+[2.193s] creating /home/navi/ros2_ws/install/navi_robot/share/navi_robot/config
+[2.193s] copying config/nav2_params.yaml -> /home/navi/ros2_ws/install/navi_robot/share/navi_robot/config
+[2.194s] copying config/ekf.yaml -> /home/navi/ros2_ws/install/navi_robot/share/navi_robot/config
+[2.194s] creating /home/navi/ros2_ws/install/navi_robot/share/navi_robot/launch
+[2.194s] copying launch/navi_nav2.launch.py -> /home/navi/ros2_ws/install/navi_robot/share/navi_robot/launch
+[2.194s] running install_egg_info
+[2.222s] Copying ../../build/navi_robot/navi_robot.egg-info to /home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages/navi_robot-0.1.0-py3.12.egg-info
+[2.223s] running install_scripts
+[2.402s] writing list of installed files to '/home/navi/ros2_ws/build/navi_robot/install.log'
+[2.475s] Invoked command in '/home/navi/ros2_ws/src/navi_robot' returned '0': AMENT_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/navi/ros2_ws/install/rplidar_ros:/home/navi/ros2_ws/install/rf2o_laser_odometry:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_robot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_robot/lib/python3.12/site-packages:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_robot build --build-base /home/navi/ros2_ws/build/navi_robot/build install --record /home/navi/ros2_ws/build/navi_robot/install.log --single-version-externally-managed install_data

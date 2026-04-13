@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<robot name="navi" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Robot dimensions (metres) -->
+  <xacro:property name="base_width"  value="0.838"/>  <!-- 33 in -->
+  <xacro:property name="base_depth"  value="0.914"/>  <!-- 36 in -->
+  <xacro:property name="base_height" value="1.067"/>  <!-- 42 in -->
+
+  <!-- LIDAR offset from base_link origin (centre of robot at ground level) -->
+  <xacro:property name="lidar_x" value="0.457"/>   <!-- front edge centre -->
+  <xacro:property name="lidar_z" value="0.483"/>   <!-- 19 in off ground   -->
+
+  <!-- ── base_footprint (ground-plane reference) ── -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child  link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ── base_link (geometric centre of robot body) ── -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${base_depth} ${base_width} ${base_height}"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${base_depth} ${base_width} ${base_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="20.0"/>
+      <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+      <!-- rough box inertia, good enough for Nav2 -->
+      <inertia ixx="3.8" ixy="0" ixz="0"
+               iyy="3.2" iyz="0"
+               izz="2.9"/>
+    </inertial>
+  </link>
+
+  <!-- ── laser (LIDAR scan frame) ── -->
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.05" length="0.04"/></geometry>
+    </visual>
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="laser"/>
+    <!-- front-centre of robot, 19 in up -->
+    <origin xyz="${lidar_x} 0 ${lidar_z}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ── imu_link (BNO055 — mounted at robot centre, waist height) ── -->
+  <link name="imu_link"/>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="imu_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+  </joint>
+
+</robot>

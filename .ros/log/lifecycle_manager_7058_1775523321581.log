@@ -1,0 +1,8 @@
+[INFO] [1775523321.780973306] [lifecycle_manager_navigation]: Creating
+[INFO] [1775523321.807983446] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1775523321.823239214] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1775523321.823339751] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[ERROR] [1775523322.058429035] [lifecycle_manager_navigation]: Failed to change state for node: planner_server
+[ERROR] [1775523322.058531497] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[INFO] [1775523355.806455442] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1775523355.806610108] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)

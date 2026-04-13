@@ -1,0 +1,21 @@
+1775611360.5104461 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-07-20-22-40-509000-navi-desktop-13070
+1775611360.5106721 [INFO] [launch]: Default logging verbosity is set to INFO
+1775611360.7917180 [INFO] [robot_state_publisher-1]: process started with pid [13074]
+1775611360.7920730 [INFO] [rplidar_node-2]: process started with pid [13075]
+1775611360.7922208 [INFO] [rf2o_laser_odometry_node-3]: process started with pid [13076]
+1775611360.7923326 [INFO] [map_server-4]: process started with pid [13077]
+1775611360.7924323 [INFO] [amcl-5]: process started with pid [13078]
+1775611360.7925763 [INFO] [planner_server-6]: process started with pid [13079]
+1775611360.7926862 [INFO] [lifecycle_manager-7]: process started with pid [13080]
+1775611360.7927740 [INFO] [lifecycle_manager-8]: process started with pid [13081]
+1775611391.5878253 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775611391.7715886 [INFO] [planner_server-6]: process has finished cleanly [pid 13079]
+1775611391.8161623 [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 13074]
+1775611391.8258858 [INFO] [lifecycle_manager-8]: process has finished cleanly [pid 13081]
+1775611391.8341720 [INFO] [rf2o_laser_odometry_node-3]: process has finished cleanly [pid 13076]
+1775611391.8349857 [INFO] [lifecycle_manager-7]: process has finished cleanly [pid 13080]
+1775611391.8366461 [INFO] [map_server-4]: process has finished cleanly [pid 13077]
+1775611391.8410990 [INFO] [amcl-5]: process has finished cleanly [pid 13078]
+1775611396.6152761 [ERROR] [rplidar_node-2]: process[rplidar_node-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1775611396.6167085 [INFO] [rplidar_node-2]: sending signal 'SIGTERM' to process[rplidar_node-2]
+1775611397.9159572 [INFO] [rplidar_node-2]: process has finished cleanly [pid 13075]

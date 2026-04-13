@@ -1,0 +1,177 @@
+SESSION NOTES — 2026-04-04
+Navi Robot — Nav2 Integration Session
+================================================================================
+
+HARDWARE CONFIRMED
+------------------
+- Arduino: Uno R4 Minima (USB CDC, /dev/ttyACM0) — Uno Q dropped entirely
+- LIDAR: RPLidar A1 (/dev/ttyUSB0) — map already built (my_map.yaml)
+- IMU: BNO055 on Arduino I2C bus (SDA=A4, SCL=A5, address 0x28)
+       shares bus with MCP23017 at 0x27 — no conflict
+- Motor drivers: BTS7960 dual H-bridge x2, wired to Arduino
+- Ultrasonic: 4x sensors via MCP23017 (TRIG) and Uno GPIO (ECHO)
+- Joystick: analog on A0/A1
+- No wheel encoders — odometry from LIDAR scan matching (rf2o)
+
+SOFTWARE STACK
+--------------
+ROS2 Jazzy on Raspberry Pi 5
+Nav2 fully installed
+robot_localization installed
+rf2o_laser_odometry in ~/ros2_ws/src/
+rplidar_ros in ~/ros2_ws/src/
+navi_imu_bridge in ~/ros2_ws/src/
+navi_robot in ~/ros2_ws/src/ (new this session)
+
+WHAT WAS BUILT THIS SESSION
+----------------------------
+
+1. ARDUINO SKETCH — production/arduino/navi_uno/
+   Two files, do not merge or move them:
+
+   navi_uno.ino
+     - The user's original code, unchanged
+     - Handles: joystick, BTS7960 motors, MCP23017 ultrasonics, safety stops
+     - Only additions: naviSetup() call at end of setup()
+                       naviLoop() call at end of loop()
+
+   navi_integration.ino
+     - All navi_comm additions, zero overlap with original
+     - BNO055 IMU reading → DAT/IMU messages at 20 Hz
+     - 4-sensor ultrasonic → DAT/ULTRA messages at 5 Hz
+     - Heartbeat → HBT messages at 1 Hz
+     - Parses CMD/DRIVE and CMD/STOP from Pi
+     - Autonomous mode: DRIVE commands override joystick
+       Times out in 500ms if Pi goes silent → joystick takes back over
+       Respects existing ultrasonic safety (stops if obstacle detected)
+
+   NOTE: production/arduino/navi_comm/ is the OLD framework sketch.
+         It is NOT used. The active sketch is navi_uno.
+
+2. ROS2 PACKAGE — ros2_ws/src/navi_robot/
+   New package built this session containing:
+
+   urdf/navi.urdf.xacro
+     - base_footprint → base_link (0.838m wide, 0.914m deep, 1.067m tall)
+     - base_link → laser (x=0.457m forward, z=0.483m height = 19 inches)
+     - base_link → imu_link (z=0.5m)
+
+   config/ekf.yaml
+     - robot_localization EKF
+     - Input 0: /odom_rf2o (x, y, yaw from laser odometry)
+     - Input 1: /imu/data (yaw, angular velocity from BNO055)
+     - Output: /odometry/filtered + odom→base_link TF
+
+   config/nav2_params.yaml
+     - Full Nav2 config: AMCL, costmaps, planner, controller,
+       smoother, behavior_server, waypoint_follower, velocity_smoother,
+       collision_monitor, bt_navigator, lifecycle managers
+     - Footprint: 0.838m x 0.914m
+     - Max speed: 0.3 m/s (conservative — no encoders)
+
+   config/carry_test_params.yaml
+     - Minimal Nav2 config for carry test (no controller, no motors)
+     - Only: AMCL, map_server, planner_server, lifecycle managers
+
+   config/locations.yaml
+     - Named locations for navigation
+     - PLACEHOLDER COORDINATES — must run carry_test to populate with real values
+     - After carry_test saves real coords, rebuild navi_robot to install them
+
+   launch/navi_nav2.launch.py
+     - Full autonomous stack launch
+     - Starts: robot_state_publisher, rplidar, rf2o, serial_bridge,
+               EKF, startup_localizer, Nav2 bringup
+
+   launch/carry_test.launch.py
+     - Minimal stack for hand-carry localization test
+     - Starts: robot_state_publisher, rplidar, rf2o (publish_tf=True),
+               map_server, AMCL, planner_server, lifecycle managers
+     - No serial bridge, no EKF, no motor control
+
+   navi_robot/startup_localizer.py
+     - Runs on every boot, handles initial pose automatically
+     - Loads last saved pose from ~/.ros/navi_last_pose.yaml as hint
+     - Calls /reinitialize_global_localization to scatter particles
+     - Oscillates robot left/right (0.3 rad/s, 2s per half-swing)
+       until AMCL converges (pos std < 0.3m, yaw std < 0.25 rad)
+     - Saves pose every 2s to ~/.ros/navi_last_pose.yaml
+
+   navi_robot/navigator.py
+     - Core navigation logic
+     - Loads locations.yaml, exposes go_to(name) using BasicNavigator
+     - Shows distance remaining live during navigation
+
+   navi_robot/terminal_commander.py
+     - Terminal interface for sending robot to named locations
+     - Commands: <name>, list, cancel, quit
+
+   navi_robot/carry_test.py
+     - Interactive guided test for first-time localization setup
+     - Step 1: LIDAR check
+     - Step 2: Odometry check (rf2o)
+     - Step 3: Global localization — walk until AMCL locks on
+     - Step 4: Confirm localization quality
+     - Step 5: Walk to spots, name them, saves to locations.yaml,
+               then tests path planning between all recorded spots
+
+3. NAVI_IMU_BRIDGE PACKAGE — ros2_ws/src/navi_imu_bridge/
+   Added: serial_bridge_node.py
+     - Replaces standalone imu_bridge for production use
+     - Single node owns /dev/ttyACM0 — no port conflicts
+     - Publishes /imu/data from BNO055 via Arduino
+     - Subscribes to /cmd_vel → sends DRIVE commands to Arduino
+     - Watchdog: stops motors if no cmd_vel in 500ms
+     - Wheel base: 0.838m, max vel: 0.5 m/s → PWM 255
+
+4. TEST SCRIPT — production/pythonFiles/test_uno.py
+   End-to-end Arduino test:
+   - Heartbeat, IMU, ultrasonic reception checks
+   - PING → ACK round-trip
+   - DRIVE → motors run 2s → STOP
+   Use --no-drive flag for bench testing without moving
+
+TF TREE (full autonomous stack)
+--------------------------------
+map → odom              (AMCL)
+odom → base_link        (robot_localization EKF, fusing rf2o + IMU)
+base_link → laser       (robot_state_publisher, from URDF)
+base_link → imu_link    (robot_state_publisher, from URDF)
+
+TF TREE (carry test)
+---------------------
+map → odom              (AMCL)
+odom → base_link        (rf2o directly, publish_tf=True)
+base_link → laser       (robot_state_publisher, from URDF)
+
+DATA FLOW
+---------
+Arduino → Serial → serial_bridge → /imu/data → EKF → /odometry/filtered
+                                              → odom→base_link TF
+LIDAR → /scan → rf2o → /odom_rf2o → EKF
+              → AMCL → map→odom TF
+Nav2 → /cmd_vel_smoothed → collision_monitor → /cmd_vel → serial_bridge
+     → Arduino DRIVE command → BTS7960 → motors
+
+KNOWN TODOs / NEXT STEPS
+-------------------------
+- Run carry_test to populate locations.yaml with real coordinates
+- After carry_test: colcon build --packages-select navi_robot
+- Verify BNO055 is wired to Arduino I2C (SDA=A4, SCL=A5)
+- Flash navi_uno sketch to R4 Minima
+- Run test_uno.py to verify Arduino ↔ Pi communication
+- Run carry_test for localization setup
+- Run full autonomous stack with navi_nav2.launch.py
+- Test terminal_commander with real robot
+
+BUGS FIXED DURING SESSION
+--------------------------
+- serial_bridge: was double-encoding messages (encode_message inside send())
+- serial_bridge: unused import math removed
+- startup_localizer: create_timer was repeating, needed one-shot pattern
+- launch file: unused pkg_rf2o variable
+- setup.py: glob('launch/*') picked up __pycache__, fixed to glob('launch/*.py')
+- carry_test: rclpy.spin_once called from background thread (not thread-safe)
+- navi_integration: DEG_TO_RAD conflicts with Arduino core macro, renamed NAVI_DEG_TO_RAD
+- FQBN: arduino:renesas_uno:unor4minima → arduino:renesas_uno:minima
+================================================================================

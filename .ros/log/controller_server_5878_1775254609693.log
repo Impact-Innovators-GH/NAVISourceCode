@@ -1,0 +1,300 @@
+[INFO] [1775254610.863376414] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775254610.920852591] [controller_server]: Creating controller server
+[INFO] [1775254611.208460458] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775254611.217317392] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1775254611.265259469] [controller_server]: Configuring controller interface
+[INFO] [1775254611.265454098] [controller_server]: getting progress checker plugins..
+[INFO] [1775254611.270570407] [controller_server]: getting goal checker plugins..
+[INFO] [1775254611.272551368] [controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1775254611.272799608] [local_costmap.local_costmap]: Configuring
+[INFO] [1775254611.337189630] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1775254611.345578954] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1775254611.431418877] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1775254611.431509747] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1775254611.440435367] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1775254611.558368607] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1775254611.560103864] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1775254611.563439453] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1775254611.565703099] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1775254611.569687242] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[INFO] [1775254611.582463488] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1775254611.594841844] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1775254611.596657805] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[INFO] [1775254611.605782369] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[INFO] [1775254611.605902832] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1775254611.608808421] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1775254611.608918255] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1775254611.609439180] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[INFO] [1775254611.609494180] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1775254611.618976558] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1775254611.619660946] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1775254611.623232276] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1775254611.636416020] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[INFO] [1775254611.636909261] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1775254611.641470552] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1775254611.641643478] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1775254611.657300831] [controller_server]: Optimizer reset
+[INFO] [1775254611.750157783] [MPPIController]: Configured MPPI Controller: FollowPath
+[INFO] [1775254611.751163319] [controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1775254614.082294045] [controller_server]: Activating
+[INFO] [1775254614.082404286] [local_costmap.local_costmap]: Activating
+[INFO] [1775254614.082433156] [local_costmap.local_costmap]: Checking transform
+[INFO] [1775254614.082860118] [local_costmap.local_costmap]: start
+[WARN] [1775254614.292843592] [controller_server]: Parameter controller_server.verbose not found
+[INFO] [1775254614.298003642] [controller_server]: Optimizer reset
+[INFO] [1775254614.299272011] [MPPIController]: Activated MPPI Controller: FollowPath
+[INFO] [1775254614.299340325] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1775254614.484463159] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254614.054 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254617.002391243] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254616.579 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254619.539087367] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254619.097 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254622.050398690] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254621.632 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254624.579507444] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254624.157 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254627.109828867] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254626.675 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254629.627812161] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254629.205 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254632.157815853] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254631.735 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254634.688156069] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254634.253 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254637.207414467] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254636.783 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254639.736765914] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254639.313 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254642.267090087] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254641.831 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254644.784506907] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254644.361 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254647.316731975] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254646.891 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254649.831930341] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254649.409 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254652.362546493] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254651.939 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254654.892126352] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254654.457 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254657.410194023] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254656.987 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254659.940476130] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254659.517 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254662.460462472] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254662.035 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254664.997601393] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254664.571 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254667.518684908] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254667.084 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254670.037478907] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254669.614 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254672.554301839] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254672.131 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254675.084309112] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254674.662 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254677.614410740] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254677.179 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254680.132539029] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254679.709 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254682.663087588] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254682.227 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254685.180869937] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254684.757 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254687.710819168] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254687.276 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254690.228441244] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254689.806 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254692.758687460] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254692.323 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254695.276434336] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254694.854 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254697.807101667] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254697.371 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254700.324597825] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254699.902 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254702.855116511] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254702.420 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254705.372974190] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254704.950 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254707.902471250] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254707.467 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254710.420256117] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254709.997 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254712.950121845] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254712.516 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254715.469004955] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254715.045 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254717.998807260] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254717.564 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254720.516821409] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254720.094 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254723.033781410] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254722.612 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254725.563958422] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254725.142 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254728.094411879] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254727.659 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254730.612043975] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254730.189 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254733.142338654] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254732.708 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254735.661032584] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254735.237 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254738.179153699] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254737.758 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254740.708980158] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254740.290 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254743.226165440] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254742.803 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254745.756302677] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254745.322 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254748.274358606] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254747.852 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254750.804617658] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254750.369 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254753.322587142] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254752.899 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254755.839912831] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254755.417 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254758.369792067] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254757.947 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254760.900091246] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254760.465 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254763.418306710] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254762.995 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254765.936069395] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254765.514 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254768.466289888] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254768.044 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254770.984274349] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254770.561 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254773.514663988] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254773.078 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254776.031784244] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254775.609 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254778.561908380] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254778.128 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254781.080729522] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254780.657 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254783.598341681] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254783.175 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254786.128139851] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254785.693 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254788.645340230] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254788.223 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254791.175743859] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254790.740 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254793.693631809] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254793.270 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254796.212006589] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254795.790 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254798.742919232] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254798.307 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254801.260139175] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254800.837 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254803.777244432] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254803.354 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254806.307435810] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254805.873 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254808.826890783] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254808.405 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254811.356136917] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254810.921 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254813.874076145] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254813.451 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254816.404002440] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254815.969 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254818.921040720] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254818.502 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254821.439057441] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254821.016 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254823.969392969] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254823.535 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254826.488268148] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254826.065 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254829.006002564] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254828.582 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254831.535919251] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254831.100 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254834.052983051] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254833.630 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254836.575137012] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254836.148 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254839.101607969] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254838.666 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254841.619555278] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254841.197 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254844.136467602] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254843.714 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254846.666818122] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254846.244 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254849.185035957] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254848.761 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254851.714819840] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254851.280 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254854.233611928] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254853.810 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254856.751186087] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254856.328 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254859.282822717] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254858.846 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254861.798441443] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254861.376 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254864.328430475] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254863.894 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254866.847461636] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254866.423 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254869.364875386] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254868.943 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254871.894926276] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254871.460 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254874.411976981] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254873.990 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254876.942691399] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254876.520 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254879.460344725] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254879.037 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254881.979162157] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254881.555 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254884.510167174] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254884.085 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254887.026740024] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254886.604 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254889.543942999] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254889.122 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254892.074070984] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254891.639 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254894.592347523] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254894.169 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254897.122739480] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254896.687 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254899.640519917] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254899.218 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254902.158756719] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254901.735 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254904.689210106] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254904.253 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254907.205888139] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254906.783 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254909.724549612] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254909.301 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254912.255079317] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254911.819 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254914.772310982] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254914.350 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254917.289345902] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254916.867 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254919.807906298] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254919.384 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254922.337966371] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254921.903 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254924.856039903] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254924.433 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254927.374260542] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254926.951 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254929.904229098] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254929.481 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254932.421036707] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254931.998 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254934.951296307] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254934.516 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254937.470231256] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254937.046 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254939.999722437] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254939.565 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254942.518331059] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254942.095 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254945.035259805] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254944.613 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254947.565572432] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254947.144 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254950.094384478] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254949.660 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254952.613275076] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254952.178 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254955.131949056] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254954.708 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254957.649854845] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254957.226 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254960.179702459] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254959.757 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254962.697024587] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254962.274 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254965.226800207] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254964.792 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254967.745340636] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254967.322 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254970.275434687] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254969.840 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254972.794385455] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254972.370 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254975.310913735] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254974.889 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254977.840842526] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254977.406 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254980.359241348] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254979.936 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254982.878042237] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254982.454 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254985.407473173] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254984.984 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254987.925212807] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254987.503 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254990.455468526] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254990.020 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254992.972515979] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254992.537 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254995.490860148] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254995.067 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775254998.009702254] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775254997.586 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255000.539458333] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255000.104 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255003.056515220] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255002.621 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255005.574270026] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255005.151 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255008.092853991] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255007.669 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255010.622721522] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255010.188 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255013.140604749] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255012.718 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255015.657796043] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255015.236 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255018.175819793] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255017.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255020.706334552] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255020.271 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255023.224283842] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255022.801 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255025.741554068] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255025.319 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255028.272554193] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255027.836 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255030.789716662] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255030.366 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255033.308872031] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255032.885 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255035.826912559] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255035.403 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255038.356193170] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255037.933 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255040.873294552] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255040.451 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255043.391925499] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255042.968 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255045.921459401] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255045.487 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255048.439792647] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255048.017 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255050.970533106] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255050.535 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255053.487774502] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255053.065 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255056.005104852] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255055.582 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255058.523802953] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255058.100 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255061.054173045] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255060.618 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255063.571413481] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255063.150 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255066.088659204] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255065.666 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255068.618594623] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255068.184 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255071.136775662] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255070.714 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255073.655014544] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255073.232 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255076.173486750] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255075.750 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255078.703348023] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255078.267 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255081.220278748] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255080.797 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255083.739836669] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255083.315 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255086.256748617] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255085.834 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255088.786769076] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255088.352 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255091.303965729] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255090.882 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255093.822406557] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255093.399 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255096.340227950] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255095.918 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255098.858188501] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255098.435 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255101.388359543] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255100.952 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255103.905942668] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255103.483 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255106.423992080] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255106.001 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255108.942186852] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255108.519 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255111.472308968] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255111.037 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255113.989399666] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255113.567 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255116.508257836] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255116.084 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255119.026489533] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255118.602 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255121.555870944] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255121.120 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255124.073679992] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255123.639 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255126.591480715] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255126.169 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255129.109144207] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255128.687 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255131.626951503] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255131.204 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255134.157512643] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255133.722 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255136.675439198] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255136.240 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255139.193021576] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255138.770 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255141.710832999] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255141.288 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255144.265579843] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255143.830 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255146.783269006] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255146.360 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255149.301195492] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255148.879 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255151.819067856] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255151.396 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255154.349574990] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255153.926 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255156.866667667] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255156.444 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255159.396682114] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255158.975 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255161.926755291] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255161.492 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255164.446175901] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255164.022 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255166.963035555] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255166.540 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255169.493286571] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255169.071 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255172.023410559] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255171.588 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255174.541895849] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255174.118 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255177.071667907] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255176.635 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255179.588900065] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255179.166 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255182.118783880] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255181.684 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255184.637849517] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255184.214 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255187.155285290] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255186.733 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255189.685385870] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255189.250 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255192.202521214] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255191.781 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255194.732820217] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255194.298 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255197.250800465] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255196.828 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255199.769872981] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255199.346 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255202.299810784] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255201.864 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255204.817648908] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255204.394 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255207.348402171] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255206.913 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255209.865463457] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255209.442 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255212.372522878] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1775255212.372784915] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1775255212.374624989] [controller_server]: Deactivating
+[INFO] [1775255212.374722304] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[INFO] [1775255212.374766174] [local_costmap.local_costmap]: Deactivating
+[INFO] [1775255212.411299071] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser' at time 1775255211.960 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1775255212.487535274] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1775255212.518515317] [controller_server]: Cleaning up
+[INFO] [1775255212.563546661] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[INFO] [1775255212.576904886] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1775255213.228898734] [controller_server]: Destroying bond (controller_server) to lifecycle manager.

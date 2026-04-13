@@ -1,0 +1,29 @@
+1775251981.8730450 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-03-16-33-01-870615-navi-desktop-4425
+1775251981.8732421 [INFO] [launch]: Default logging verbosity is set to INFO
+1775251982.3035972 [INFO] [controller_server-1]: process started with pid [4430]
+1775251982.3039312 [INFO] [smoother_server-2]: process started with pid [4431]
+1775251982.3041031 [INFO] [planner_server-3]: process started with pid [4432]
+1775251982.3042367 [INFO] [route_server-4]: process started with pid [4433]
+1775251982.3043559 [INFO] [behavior_server-5]: process started with pid [4434]
+1775251982.3045785 [INFO] [bt_navigator-6]: process started with pid [4435]
+1775251982.3054678 [INFO] [waypoint_follower-7]: process started with pid [4436]
+1775251982.3063278 [INFO] [velocity_smoother-8]: process started with pid [4437]
+1775251982.3068395 [INFO] [collision_monitor-9]: process started with pid [4438]
+1775251982.3084326 [INFO] [opennav_docking-10]: process started with pid [4439]
+1775251982.3093519 [INFO] [lifecycle_manager-11]: process started with pid [4440]
+1775252005.5817761 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775252005.9016123 [INFO] [velocity_smoother-8]: process has finished cleanly [pid 4437]
+1775252006.0073416 [INFO] [collision_monitor-9]: process has finished cleanly [pid 4438]
+1775252006.0987351 [INFO] [smoother_server-2]: process has finished cleanly [pid 4431]
+1775252006.1032488 [INFO] [waypoint_follower-7]: process has finished cleanly [pid 4436]
+1775252006.1151865 [INFO] [route_server-4]: process has finished cleanly [pid 4433]
+1775252006.1520166 [INFO] [behavior_server-5]: process has finished cleanly [pid 4434]
+1775252006.1981215 [INFO] [opennav_docking-10]: process has finished cleanly [pid 4439]
+1775252006.2133529 [INFO] [bt_navigator-6]: process has finished cleanly [pid 4435]
+1775252006.2741835 [INFO] [planner_server-3]: process has finished cleanly [pid 4432]
+1775252007.8105357 [INFO] [lifecycle_manager-11]: process has finished cleanly [pid 4440]
+1775252010.6244812 [ERROR] [controller_server-1]: process[controller_server-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1775252010.6304140 [INFO] [controller_server-1]: sending signal 'SIGTERM' to process[controller_server-1]
+1775252015.6335945 [ERROR] [controller_server-1]: process[controller_server-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1775252015.6402066 [INFO] [controller_server-1]: sending signal 'SIGKILL' to process[controller_server-1]
+1775252015.6685531 [ERROR] [controller_server-1]: process has died [pid 4430, exit code -9, cmd '/opt/ros/jazzy/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -p use_sim_time:=False --params-file /tmp/launch_params_0sylqi5k -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].

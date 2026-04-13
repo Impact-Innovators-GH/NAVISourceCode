@@ -1,0 +1,19 @@
+1775523321.0038042 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-06-19-55-21-000766-navi-desktop-7042
+1775523321.0040224 [INFO] [launch]: Default logging verbosity is set to INFO
+1775523321.3546281 [INFO] [robot_state_publisher-1]: process started with pid [7051]
+1775523321.3550017 [INFO] [rplidar_node-2]: process started with pid [7052]
+1775523321.3551662 [INFO] [rf2o_laser_odometry_node-3]: process started with pid [7053]
+1775523321.3552799 [INFO] [map_server-4]: process started with pid [7054]
+1775523321.3553824 [INFO] [amcl-5]: process started with pid [7055]
+1775523321.3554745 [INFO] [planner_server-6]: process started with pid [7056]
+1775523321.3555772 [INFO] [lifecycle_manager-7]: process started with pid [7057]
+1775523321.3556738 [INFO] [lifecycle_manager-8]: process started with pid [7058]
+1775523321.9831085 [ERROR] [rplidar_node-2]: process has died [pid 7052, exit code 255, cmd '/home/navi/ros2_ws/install/rplidar_ros/lib/rplidar_ros/rplidar_node --ros-args -r __node:=rplidar_node --params-file /tmp/launch_params_pl3j_o9u'].
+1775523355.8069117 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775523355.9682636 [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 7051]
+1775523355.9799566 [INFO] [lifecycle_manager-8]: process has finished cleanly [pid 7058]
+1775523355.9919369 [INFO] [planner_server-6]: process has finished cleanly [pid 7056]
+1775523355.9993219 [INFO] [amcl-5]: process has finished cleanly [pid 7055]
+1775523356.0004089 [INFO] [rf2o_laser_odometry_node-3]: process has finished cleanly [pid 7053]
+1775523356.0027173 [INFO] [lifecycle_manager-7]: process has finished cleanly [pid 7057]
+1775523356.0036724 [INFO] [map_server-4]: process has finished cleanly [pid 7054]

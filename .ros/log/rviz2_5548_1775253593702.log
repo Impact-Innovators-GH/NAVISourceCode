@@ -1,0 +1,9 @@
+[INFO] [1775253594.035979457] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1775253594.036136217] [rviz2]: OpenGl version: 3.1 (GLSL 1.4)
+[INFO] [1775253594.107733907] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1775253789.912444400] [rviz2]: Setting estimate pose: Frame:map, Position(-0.0121687, 0.0096181, 0), Orientation(0, 0, 0, 1) = Angle: 0
+[INFO] [1775253798.584730720] [rviz2]: Setting estimate pose: Frame:map, Position(-0.0232275, -0.00938591, 0), Orientation(0, 0, 0, 1) = Angle: 0
+[INFO] [1775253801.080841474] [rviz2]: Setting goal pose: Frame:map, Position(-0.954674, -1.88298, 0), Orientation(0, 0, 0.287848, 0.957676) = Angle: 0.583957
+[INFO] [1775253804.457239689] [rviz2]: Setting goal pose: Frame:map, Position(-0.89649, -1.72062, 0), Orientation(0, 0, -0.853805, 0.520593) = Angle: -2.0465
+[INFO] [1775253821.721798949] [rviz2]: Setting goal pose: Frame:map, Position(-1.347, -1.32264, 0), Orientation(0, 0, -0.999466, 0.0326743) = Angle: -3.07623
+[INFO] [1775255212.984846791] [rclcpp]: signal_handler(SIGINT/SIGTERM)

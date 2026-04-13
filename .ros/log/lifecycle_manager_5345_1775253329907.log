@@ -1,0 +1,22 @@
+[INFO] [1775253330.037056371] [lifecycle_manager_navigation]: Creating
+[INFO] [1775253330.048810951] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1775253331.089534465] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1775253331.089634576] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1775253331.434315946] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1775253331.538823071] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1775253331.794737954] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[INFO] [1775253331.959166107] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1775253332.216552140] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1775253332.249675045] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1775253332.368558659] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1775253332.666199638] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1775253332.768209059] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[INFO] [1775253332.895848658] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1775253333.238739198] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1775253333.238810402] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1775253333.357468776] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1775253333.357576164] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[ERROR] [1775253393.359547461] [lifecycle_manager_navigation]: Failed to change state for node: planner_server
+[ERROR] [1775253393.359621628] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[INFO] [1775254433.168486053] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1775254433.168825626] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)

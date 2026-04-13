@@ -1,0 +1,6 @@
+[WARN] [1775253168.244128066] []: Old-style arguments are deprecated; see --help for new-style arguments
+[INFO] [1775253168.281121896] [static_transform_publisher_JCf3bRPuPBBB9r0i]: Spinning until stopped - publishing transform
+translation: ('0.000000', '0.000000', '0.000000')
+rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+from 'map' to 'laser'
+[INFO] [1775255216.986423965] [rclcpp]: signal_handler(SIGINT/SIGTERM)

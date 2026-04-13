@@ -1,0 +1,40 @@
+[0.036s] Invoking command in '/home/navi/ros2_ws/build/rplidar_ros': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/navi/ros2_ws/src/rplidar_ros -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/navi/ros2_ws/install/rplidar_ros
+[0.060s] [0mCMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+[0.060s]   Compatibility with CMake < 3.5 will be removed from a future version of
+[0.060s]   CMake.
+[0.061s] 
+[0.061s]   Update the VERSION argument <min> value or use a ...<max> suffix to tell
+[0.061s]   CMake that the project does not need compatibility with older versions.
+[0.061s] 
+[0.061s] [0m
+[0.331s] -- The C compiler identification is GNU 13.3.0
+[0.460s] -- The CXX compiler identification is GNU 13.3.0
+[0.507s] -- Detecting C compiler ABI info
+[0.713s] -- Detecting C compiler ABI info - done
+[0.729s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.730s] -- Detecting C compile features
+[0.731s] -- Detecting C compile features - done
+[0.749s] -- Detecting CXX compiler ABI info
+[0.956s] -- Detecting CXX compiler ABI info - done
+[0.974s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.974s] -- Detecting CXX compile features
+[0.975s] -- Detecting CXX compile features - done
+[1.002s] [31mCMake Error at CMakeLists.txt:16 (find_package):
+[1.003s]   By not providing "Findcatkin.cmake" in CMAKE_MODULE_PATH this project has
+[1.003s]   asked CMake to find a package configuration file provided by "catkin", but
+[1.003s]   CMake did not find one.
+[1.004s] 
+[1.004s]   Could not find a package configuration file provided by "catkin" with any
+[1.004s]   of the following names:
+[1.005s] 
+[1.005s]     catkinConfig.cmake
+[1.005s]     catkin-config.cmake
+[1.006s] 
+[1.006s]   Add the installation prefix of "catkin" to CMAKE_PREFIX_PATH or set
+[1.006s]   "catkin_DIR" to a directory containing one of the above files.  If "catkin"
+[1.006s]   provides a separate development package or SDK, be sure it has been
+[1.007s]   installed.
+[1.007s] 
+[1.008s] [0m
+[1.008s] -- Configuring incomplete, errors occurred!
+[1.019s] Invoked command in '/home/navi/ros2_ws/build/rplidar_ros' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/navi/ros2_ws/src/rplidar_ros -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/navi/ros2_ws/install/rplidar_ros

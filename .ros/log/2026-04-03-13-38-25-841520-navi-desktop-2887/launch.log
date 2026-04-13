@@ -1,0 +1,5 @@
+1775241505.8429415 [INFO] [launch]: All log files can be found below /home/navi/.ros/log/2026-04-03-13-38-25-841520-navi-desktop-2887
+1775241505.8431339 [INFO] [launch]: Default logging verbosity is set to INFO
+1775241505.9574337 [INFO] [rf2o_laser_odometry_node-1]: process started with pid [2890]
+1775241516.2843952 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1775241517.5281484 [ERROR] [rf2o_laser_odometry_node-1]: process has died [pid 2890, exit code -6, cmd '/home/navi/ros2_ws/install/rf2o_laser_odometry/lib/rf2o_laser_odometry/rf2o_laser_odometry_node --ros-args -r __node:=rf2o_laser_odometry --params-file /tmp/launch_params_nosi8xno'].

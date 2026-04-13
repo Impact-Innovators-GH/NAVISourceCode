@@ -1,0 +1,20 @@
+running egg_info
+writing ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/PKG-INFO
+writing dependency_links to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/dependency_links.txt
+writing entry points to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/entry_points.txt
+writing requirements to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/requires.txt
+writing top-level names to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/top_level.txt
+reading manifest file '../../build/navi_imu_bridge/navi_imu_bridge.egg-info/SOURCES.txt'
+writing manifest file '../../build/navi_imu_bridge/navi_imu_bridge.egg-info/SOURCES.txt'
+running build
+running build_py
+running install
+running install_lib
+running install_data
+running install_egg_info
+removing '/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge-0.1.0-py3.12.egg-info' (and everything under it)
+Copying ../../build/navi_imu_bridge/navi_imu_bridge.egg-info to /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge-0.1.0-py3.12.egg-info
+running install_scripts
+Installing imu_bridge script to /home/navi/ros2_ws/install/navi_imu_bridge/lib/navi_imu_bridge
+Installing serial_bridge script to /home/navi/ros2_ws/install/navi_imu_bridge/lib/navi_imu_bridge
+writing list of installed files to '/home/navi/ros2_ws/build/navi_imu_bridge/install.log'

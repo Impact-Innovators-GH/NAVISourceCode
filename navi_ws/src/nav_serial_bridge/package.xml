@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nav_serial_bridge</name>
+  <version>0.1.0</version>
+  <description>
+    Bridges Nav2 /cmd_vel velocity commands to Arduino motor DRIVE/STOP commands
+    over USB serial using the BTS7960 dual H-bridge driver.
+  </description>
+  <maintainer email="navi@robot.local">navi</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,4 @@
+[console_scripts]
+carry_test = navi_robot.carry_test:main
+startup_localizer = navi_robot.startup_localizer:main
+terminal_commander = navi_robot.terminal_commander:main

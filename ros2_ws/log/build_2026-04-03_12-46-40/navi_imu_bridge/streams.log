@@ -1,0 +1,31 @@
+[1.523s] Invoking command in '/home/navi/ros2_ws/src/navi_imu_bridge': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_imu_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_imu_bridge build --build-base /home/navi/ros2_ws/build/navi_imu_bridge/build install --record /home/navi/ros2_ws/build/navi_imu_bridge/install.log --single-version-externally-managed
+[1.868s] running egg_info
+[1.869s] creating ../../build/navi_imu_bridge/navi_imu_bridge.egg-info
+[1.893s] writing ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/PKG-INFO
+[1.893s] writing dependency_links to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/dependency_links.txt
+[1.893s] writing entry points to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/entry_points.txt
+[1.893s] writing requirements to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/requires.txt
+[1.893s] writing top-level names to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/top_level.txt
+[1.894s] writing manifest file '../../build/navi_imu_bridge/navi_imu_bridge.egg-info/SOURCES.txt'
+[1.948s] reading manifest file '../../build/navi_imu_bridge/navi_imu_bridge.egg-info/SOURCES.txt'
+[1.949s] writing manifest file '../../build/navi_imu_bridge/navi_imu_bridge.egg-info/SOURCES.txt'
+[1.949s] running build
+[1.949s] running build_py
+[1.950s] creating /home/navi/ros2_ws/build/navi_imu_bridge/build
+[1.950s] creating /home/navi/ros2_ws/build/navi_imu_bridge/build/lib
+[1.950s] creating /home/navi/ros2_ws/build/navi_imu_bridge/build/lib/navi_imu_bridge
+[1.950s] copying navi_imu_bridge/imu_bridge_node.py -> /home/navi/ros2_ws/build/navi_imu_bridge/build/lib/navi_imu_bridge
+[1.953s] copying navi_imu_bridge/__init__.py -> /home/navi/ros2_ws/build/navi_imu_bridge/build/lib/navi_imu_bridge
+[1.953s] running install
+[1.964s] running install_lib
+[1.990s] creating /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge
+[1.990s] copying /home/navi/ros2_ws/build/navi_imu_bridge/build/lib/navi_imu_bridge/imu_bridge_node.py -> /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge
+[1.990s] copying /home/navi/ros2_ws/build/navi_imu_bridge/build/lib/navi_imu_bridge/__init__.py -> /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge
+[1.991s] byte-compiling /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge/imu_bridge_node.py to imu_bridge_node.cpython-312.pyc
+[1.992s] byte-compiling /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge/__init__.py to __init__.cpython-312.pyc
+[1.992s] running install_egg_info
+[2.023s] Copying ../../build/navi_imu_bridge/navi_imu_bridge.egg-info to /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge-0.1.0-py3.12.egg-info
+[2.024s] running install_scripts
+[2.204s] Installing imu_bridge script to /home/navi/ros2_ws/install/navi_imu_bridge/lib/navi_imu_bridge
+[2.205s] writing list of installed files to '/home/navi/ros2_ws/build/navi_imu_bridge/install.log'
+[2.285s] Invoked command in '/home/navi/ros2_ws/src/navi_imu_bridge' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_imu_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_imu_bridge build --build-base /home/navi/ros2_ws/build/navi_imu_bridge/build install --record /home/navi/ros2_ws/build/navi_imu_bridge/install.log --single-version-externally-managed

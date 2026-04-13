@@ -1,0 +1,16 @@
+[INFO] [1775608690.301821748] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775608690.302028766] [map_saver]: Creating
+[INFO] [1775608690.302158470] [map_saver]: Configuring
+[INFO] [1775608690.307305717] [map_saver]: Saving map from 'map' topic to '/home/navi/my_map' file
+[WARN] [1775608690.307367439] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1775608690.307388328] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [1775608690.479657566] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [1775608690.480583178] [map_io]: Received a 332 X 369 map @ 0.05 m/pix
+[INFO] [1775608690.523406803] [map_io]: Writing map occupancy data to /home/navi/my_map.pgm
+[INFO] [1775608690.524907175] [map_io]: Writing map metadata to /home/navi/my_map.yaml
+[INFO] [1775608690.525579027] [map_io]: Map saved
+[INFO] [1775608690.525609916] [map_saver]: Map saved successfully
+[INFO] [1775608690.526976344] [map_saver]: Destroying

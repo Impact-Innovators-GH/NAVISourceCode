@@ -1,0 +1,22 @@
+[1.738s] Invoking command in '/home/navi/ros2_ws/src/navi_imu_bridge': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_imu_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_imu_bridge build --build-base /home/navi/ros2_ws/build/navi_imu_bridge/build install --record /home/navi/ros2_ws/build/navi_imu_bridge/install.log --single-version-externally-managed install_data
+[2.097s] running egg_info
+[2.122s] writing ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/PKG-INFO
+[2.123s] writing dependency_links to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/dependency_links.txt
+[2.123s] writing entry points to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/entry_points.txt
+[2.124s] writing requirements to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/requires.txt
+[2.124s] writing top-level names to ../../build/navi_imu_bridge/navi_imu_bridge.egg-info/top_level.txt
+[2.177s] reading manifest file '../../build/navi_imu_bridge/navi_imu_bridge.egg-info/SOURCES.txt'
+[2.178s] writing manifest file '../../build/navi_imu_bridge/navi_imu_bridge.egg-info/SOURCES.txt'
+[2.179s] running build
+[2.179s] running build_py
+[2.181s] running install
+[2.191s] running install_lib
+[2.218s] running install_data
+[2.219s] running install_egg_info
+[2.247s] removing '/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge-0.1.0-py3.12.egg-info' (and everything under it)
+[2.247s] Copying ../../build/navi_imu_bridge/navi_imu_bridge.egg-info to /home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages/navi_imu_bridge-0.1.0-py3.12.egg-info
+[2.249s] running install_scripts
+[2.426s] Installing imu_bridge script to /home/navi/ros2_ws/install/navi_imu_bridge/lib/navi_imu_bridge
+[2.427s] Installing serial_bridge script to /home/navi/ros2_ws/install/navi_imu_bridge/lib/navi_imu_bridge
+[2.428s] writing list of installed files to '/home/navi/ros2_ws/build/navi_imu_bridge/install.log'
+[2.504s] Invoked command in '/home/navi/ros2_ws/src/navi_imu_bridge' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/navi/ros2_ws/build/navi_imu_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/navi/ros2_ws/install/navi_imu_bridge/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/navi_imu_bridge build --build-base /home/navi/ros2_ws/build/navi_imu_bridge/build install --record /home/navi/ros2_ws/build/navi_imu_bridge/install.log --single-version-externally-managed install_data

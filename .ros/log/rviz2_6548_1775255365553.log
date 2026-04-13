@@ -1,0 +1,9 @@
+[INFO] [1775255365.837152650] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1775255365.837260464] [rviz2]: OpenGl version: 3.1 (GLSL 1.4)
+[INFO] [1775255365.878071295] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1775255381.637040385] [rviz2]: Trying to create a map of size 135 x 198 using 1 swatches
+[ERROR] [1775255381.692768795] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[ERROR] [1775255388.459505665] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1775255388.407254 but the latest data is at time 1775255388.282348, when looking up transform from frame [laser] to frame [map]

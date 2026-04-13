@@ -1,0 +1,32 @@
+[INFO] [1775242950.471300202] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1775242950.471408741] [rviz2]: OpenGl version: 3.1 (GLSL 1.4)
+[INFO] [1775242950.531324819] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1775242972.958177790] [rviz2]: Trying to create a map of size 122 x 211 using 1 swatches
+[ERROR] [1775242972.996885106] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[ERROR] [1775242977.838408840] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1775242977.798301 but the latest data is at time 1775242977.676751, when looking up transform from frame [laser] to frame [map]
+[INFO] [1775242978.385418423] [rviz]: Message Filter dropping message: frame 'laser' at time 1775242978.058 for reason 'unknown'
+[INFO] [1775243092.960294085] [rviz2]: Trying to create a map of size 122 x 211 using 1 swatches
+[INFO] [1775243426.059648200] [rviz2]: Trying to create a map of size 122 x 211 using 1 swatches
+[ERROR] [1775243433.286278219] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1775243433.125179 but the latest data is at time 1775243433.068675, when looking up transform from frame [laser] to frame [map]
+[INFO] [1775243738.899994616] [rviz]: Message Filter dropping message: frame 'laser' at time 1775243737.488 for reason 'discarding message because the queue is full'
+[INFO] [1775243741.428100521] [rviz]: Message Filter dropping message: frame 'laser' at time 1775243740.030 for reason 'discarding message because the queue is full'
+[INFO] [1775243744.342576541] [rviz2]: Trying to create a map of size 119 x 199 using 1 swatches
+[INFO] [1775243749.346970502] [rviz2]: Trying to create a map of size 119 x 199 using 1 swatches
+[INFO] [1775243751.073888017] [rviz2]: Trying to create a map of size 119 x 199 using 1 swatches
+[INFO] [1775243757.314414051] [rviz2]: Trying to create a map of size 119 x 199 using 1 swatches
+[INFO] [1775243764.322987507] [rviz2]: Trying to create a map of size 135 x 199 using 1 swatches
+[INFO] [1775243765.313981257] [rviz2]: Trying to create a map of size 137 x 199 using 1 swatches
+[INFO] [1775243768.322512948] [rviz2]: Trying to create a map of size 137 x 228 using 1 swatches
+[INFO] [1775243769.313740045] [rviz2]: Trying to create a map of size 156 x 238 using 1 swatches
+[INFO] [1775243770.337863014] [rviz2]: Trying to create a map of size 170 x 287 using 1 swatches
+[INFO] [1775243772.323339059] [rviz2]: Trying to create a map of size 201 x 298 using 1 swatches
+[INFO] [1775243775.330942365] [rviz2]: Trying to create a map of size 204 x 298 using 1 swatches
+[INFO] [1775243781.346035640] [rviz2]: Trying to create a map of size 208 x 298 using 1 swatches
+[INFO] [1775243782.337886695] [rviz2]: Trying to create a map of size 208 x 311 using 1 swatches
+[INFO] [1775243784.322679635] [rviz2]: Trying to create a map of size 208 x 312 using 1 swatches
+[INFO] [1775243789.346494075] [rviz2]: Trying to create a map of size 210 x 312 using 1 swatches
+[INFO] [1775243799.329629646] [rviz2]: Trying to create a map of size 210 x 313 using 1 swatches
+[INFO] [1775243802.337732880] [rviz2]: Trying to create a map of size 212 x 313 using 1 swatches

@@ -1,0 +1,26 @@
+[INFO] [1775611361.167948448] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775611361.179405339] [planner_server]: Creating
+[INFO] [1775611361.224069482] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775611361.225412422] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1775611361.226990695] [planner_server]: Configuring
+[INFO] [1775611361.227074232] [global_costmap.global_costmap]: Configuring
+[INFO] [1775611361.242439185] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1775611361.249245387] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1775611361.253281671] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1775611361.253346560] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1775611361.254492964] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1775611361.269444807] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1775611361.269552973] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1775611361.270319805] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[FATAL] [1775611361.332342598] [planner_server]: Failed to create global planner. Exception: According to the loaded plugin descriptions the class nav2_navfn_planner/NavfnPlanner with base class type nav2_core::GlobalPlanner does not exist. Declared types are  nav2_navfn_planner::NavfnPlanner nav2_smac_planner::SmacPlanner2D nav2_smac_planner::SmacPlannerHybrid nav2_smac_planner::SmacPlannerLattice nav2_theta_star_planner::ThetaStarPlanner
+[INFO] [1775611361.332636727] [planner_server]: Cleaning up
+[INFO] [1775611361.332695301] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1775611391.583895428] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1775611391.583973225] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1775611391.584049095] [planner_server]: Destroying bond (planner_server) to lifecycle manager.

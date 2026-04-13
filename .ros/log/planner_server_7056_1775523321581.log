@@ -1,0 +1,27 @@
+[INFO] [1775523321.815329312] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775523321.866250843] [planner_server]: Creating
+[INFO] [1775523321.932286549] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1775523321.936424129] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1775523321.937948698] [planner_server]: Configuring
+[INFO] [1775523321.938041087] [global_costmap.global_costmap]: Configuring
+[INFO] [1775523321.960751721] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1775523321.981536288] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1775523321.984937666] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1775523321.985009629] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1775523321.987316548] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1775523321.993569603] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1775523321.993627306] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1775523321.994301526] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[FATAL] [1775523322.034698515] [planner_server]: Failed to create global planner. Exception: According to the loaded plugin descriptions the class nav2_navfn_planner/NavfnPlanner with base class type nav2_core::GlobalPlanner does not exist. Declared types are  nav2_navfn_planner::NavfnPlanner nav2_smac_planner::SmacPlanner2D nav2_smac_planner::SmacPlannerHybrid nav2_smac_planner::SmacPlannerLattice nav2_theta_star_planner::ThetaStarPlanner
+[INFO] [1775523322.034813310] [planner_server]: Cleaning up
+[INFO] [1775523322.034845847] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1775523322.035100347] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 342 X 232 at 0.050000 m/pix
+[INFO] [1775523355.806565997] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1775523355.806640812] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1775523355.806748811] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
